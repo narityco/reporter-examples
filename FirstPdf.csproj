@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Narity.Reporter" Version="*-*" />
+    <PackageReference Include="Narity.Reporter" Version="0.33.1" />
   </ItemGroup>
   <ItemGroup>
     <None Update="order-summary.rpt" CopyToOutputDirectory="PreserveNewest" />
