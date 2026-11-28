@@ -7,17 +7,8 @@ No database or SAP runtime is required for the sample.
 
 ## Get the SDK
 
-1. [Create a Reporter account](https://reporter.narity.com/register.html?utm_source=example&utm_medium=repository&utm_campaign=discoverability).
-2. Verify your email.
-3. Start the 30-day evaluation from your account.
-4. Download your `Narity.Reporter` NuGet package.
+Install the .NET 10 SDK. This project restores `Narity.Reporter` 0.33.1 from NuGet.org.
 
-Install the .NET 10 SDK. Put your downloaded package in a new `packages` folder beside `FirstPdf.csproj`.
-The project selects the latest version in that folder, including preview versions.
-The source mapping restores `Narity.Reporter` only from that folder.
-Other dependencies come from nuget.org.
-
-The account package contains your licence. Keep the package and any image containing it private.
 The example's MIT licence covers its code and fictional sample. The Reporter SDK has separate commercial terms.
 
 ## Render the sample
@@ -35,7 +26,7 @@ Compare it with `expected.pdf`.
 The SAP Crystal Reports runtime authored the sample and generated `expected.pdf` from its saved data.
 Both files come from Reporter's [synthetic order summary](https://github.com/narityco/reporter/tree/main/samples/synthetic-order-summary).
 The sample contains invented data and no customer records.
-Reporter adds an unlicensed watermark unless you use a valid evaluation package.
+Reporter adds a watermark until you [activate a Reporter licence](https://reporter.narity.com/licence.html).
 
 ## Render your own Crystal report
 
@@ -56,7 +47,7 @@ Reporter is in preview. Check fonts, pagination, formulas, subreports, and total
 
 ## Run on Linux with Docker
 
-Use a Linux container engine. Keep the SDK package in `packages`, then run:
+Use a Linux container engine and run:
 
 ```sh
 docker build -t reporter-first-pdf .
@@ -71,7 +62,6 @@ To render your saved report, put it in that folder and append its filename:
 docker run --rm -v "$PWD:/work" reporter-first-pdf report.rpt
 ```
 
-The image contains your licensed SDK. Keep it in a private registry.
 The default image includes ICU and Reporter includes fallback fonts.
 Supply the report's original fonts when their licences allow it, then repeat your output comparison on Linux.
 
