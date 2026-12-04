@@ -64,4 +64,55 @@ if grep -Fq "$missing" "$work/failure.log"; then
   exit 1
 fi
 
-echo "Saved-data and SQLite examples passed. No live database contacted."
+# A client that continues after SQL errors must not insert into an existing table.
+if command -v sqlite3 >/dev/null 2>&1; then
+  existing="$work/existing.sqlite"
+  sqlite3 -batch -init /dev/null "$existing" <<'SQL'
+CREATE TABLE "ORDERS" AS
+SELECT CAST('existing-order' AS TEXT) AS "ID",
+       CAST('Existing test customer' AS TEXT) AS "CUSTOMER",
+       CAST(1 AS NUMERIC) AS "AMOUNT";
+SQL
+  before=$(sqlite3 -batch -init /dev/null "$existing" 'SELECT * FROM "ORDERS" ORDER BY "ID";')
+  if sqlite3 -batch -init /dev/null -cmd '.bail off' "$existing" < "$root/database/seed/sqlite.sql" >"$work/seed-error.log" 2>&1; then
+    echo "The seed should reject an existing ORDERS table." >&2
+    exit 1
+  fi
+  after=$(sqlite3 -batch -init /dev/null "$existing" 'SELECT * FROM "ORDERS" ORDER BY "ID";')
+  if [[ "$before" != "$after" ]]; then
+    echo "The seed changed an existing ORDERS table." >&2
+    exit 1
+  fi
+
+  # A different value in a new disposable file proves the live query does not replay saved data.
+  live="$work/live.sqlite"
+  sqlite3 -batch -init /dev/null "$live" < "$root/database/seed/sqlite.sql"
+  sqlite3 -batch -init /dev/null "$live" <<'SQL'
+UPDATE "ORDERS" SET "CUSTOMER" = 'Marker Orchard', "AMOUNT" = 141.00 WHERE "ID" = 'ORD-1001';
+SQL
+  before=$(sqlite3 -batch -init /dev/null "$live" 'SELECT * FROM "ORDERS" ORDER BY "ID";')
+  mkdir "$work/live"
+  printf -v connection '%s=%s' 'Data Source' "$live"
+  (
+    cd "$work/live"
+    env REPORTER_DB_CONNECTION="$connection" "${run[@]}" sqlite
+  )
+  after=$(sqlite3 -batch -init /dev/null "$live" 'SELECT * FROM "ORDERS" ORDER BY "ID";')
+  test "$before" = "$after"
+  pdf="$work/live/out.pdf"
+  test -s "$pdf"
+  test "$(head -c 5 "$pdf")" = '%PDF-'
+  if command -v pdftotext >/dev/null 2>&1; then
+    words=$(pdftotext -layout "$pdf" -)
+    printf '%s\n' "$words" | grep -Eq 'ORD-1001.*Marker Orchard.*141\.00'
+    printf '%s\n' "$words" | grep -Eq 'TOTAL.*460\.50'
+    if printf '%s\n' "$words" | grep -Eq 'Example Orchard|125\.00'; then
+      echo "The live render replayed a saved value." >&2
+      exit 1
+    fi
+  fi
+else
+  echo "sqlite3 not installed; skipped the existing-table and live-file checks."
+fi
+
+echo "Saved-data and SQLite examples passed. No external database server contacted."

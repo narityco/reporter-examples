@@ -4,13 +4,11 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <RestorePackagesPath>$(MSBuildThisFileDirectory)../packages-cache/public</RestorePackagesPath>
     <RestoreConfigFile>$(MSBuildThisFileDirectory)../nuget.config</RestoreConfigFile>
     <ProviderDirectory>$(MSBuildThisFileDirectory)../providers</ProviderDirectory>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Program.cs" />
     <PackageReference Include="Narity.Reporter" Version="[0.34.0]" />
     <PackageReference Include="Npgsql" Version="[10.0.3]" />
     <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="[23.26.400]" />

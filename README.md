@@ -98,7 +98,8 @@ Open `out.pdf`. Expect the same three orders and total. Live query row order can
 ### Run against a test database
 
 Choose a new, empty test database or schema. Run the matching seed script with your database client.
-Each script creates one `ORDERS` table with the columns and fictional rows expected by the sample report.
+Each script creates and populates one new `ORDERS` table in a single statement.
+If that table already exists, the statement fails without changing its rows.
 Do not run the script in a schema containing an existing `ORDERS` table.
 
 | Mode | Seed script | Setup |
@@ -190,6 +191,8 @@ bash scripts/check.sh
 
 The check restores and builds both projects, then runs the saved-data and in-memory SQLite examples in temporary directories.
 It checks the PDF text when `pdftotext` is installed and checks input errors without contacting a server.
+With the `sqlite3` command, it also checks that a failed seed leaves an existing test table unchanged.
+It renders changed fictional values from a disposable database file and checks that the file's rows stay unchanged.
 It never creates or seeds a live database.
 
 ## Next steps

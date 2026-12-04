@@ -1,10 +1,7 @@
-CREATE TABLE [ORDERS] (
-    [ID] nvarchar(20) PRIMARY KEY,
-    [CUSTOMER] nvarchar(100) NOT NULL,
-    [AMOUNT] decimal(12, 2) NOT NULL
-);
-
-INSERT INTO [ORDERS] ([ID], [CUSTOMER], [AMOUNT]) VALUES
-    ('ORD-1001', 'Example Orchard', 125.00),
-    ('ORD-1002', 'Sample Workshop', 79.50),
-    ('ORD-1003', 'Demo Bakery', 240.00);
+SELECT [ID], [CUSTOMER], [AMOUNT]
+INTO [ORDERS]
+FROM (VALUES
+    (CAST('ORD-1001' AS nvarchar(20)), CAST('Example Orchard' AS nvarchar(100)), CAST(125.00 AS decimal(12, 2))),
+    (CAST('ORD-1002' AS nvarchar(20)), CAST('Sample Workshop' AS nvarchar(100)), CAST(79.50 AS decimal(12, 2))),
+    (CAST('ORD-1003' AS nvarchar(20)), CAST('Demo Bakery' AS nvarchar(100)), CAST(240.00 AS decimal(12, 2)))
+) AS [sample] ([ID], [CUSTOMER], [AMOUNT]);

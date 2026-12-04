@@ -6,11 +6,9 @@
     <Nullable>enable</Nullable>
     <RestorePackagesPath>$(MSBuildThisFileDirectory)packages-cache/public</RestorePackagesPath>
     <RestoreConfigFile>$(MSBuildThisFileDirectory)nuget.config</RestoreConfigFile>
-    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <DefaultItemExcludes>$(DefaultItemExcludes);database/**;providers/**;packages-cache/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Program.cs" />
     <PackageReference Include="Narity.Reporter" Version="[0.34.0]" />
   </ItemGroup>
   <ItemGroup>
