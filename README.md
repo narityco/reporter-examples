@@ -68,22 +68,23 @@ The core SDK excludes the optional providers and their drivers.
 
 ### Set up the providers
 
-1. Download the [matching 0.34.0 libraries ZIP](https://reporter.narity.com/api/sdk/0.34.0/Reporter-libraries-0.34.0.zip).
-2. Create a `providers` folder beside `FirstPdf.csproj`.
-3. Extract these four files from the ZIP into `providers`:
-   - `Reporter.Db.Postgres.dll`
-   - `Reporter.Db.Oracle.dll`
-   - `Reporter.Db.Sqlite.dll`
-   - `Reporter.Db.SqlServer.dll`
-4. Restore the database project. It restores the matching driver packages from NuGet.org.
+The database project references the four optional adapter packages from NuGet.org:
+
+- `Narity.Reporter.Db.Postgres`
+- `Narity.Reporter.Db.Oracle`
+- `Narity.Reporter.Db.Sqlite`
+- `Narity.Reporter.Db.SqlServer`
+
+Each adapter restores the matching core SDK and its database driver.
+Restore and build the database project:
 
 ```sh
 dotnet restore database/DatabasePdf.csproj
 dotnet build database/DatabasePdf.csproj --no-restore
 ```
 
-The project references the core SDK from NuGet.org. Do not extract the other SDK assemblies from the libraries ZIP.
-Keep the provider assemblies at the same version as the SDK.
+No manual DLL installation is required.
+For your own project, install only the adapter package for your database.
 
 ### Run SQLite without a server
 
@@ -183,7 +184,7 @@ Supply the report's original fonts when their licences allow it, then repeat you
 
 ## Check the examples
 
-After extracting the provider DLLs, run the smoke check from Bash:
+Run the smoke check from Bash:
 
 ```sh
 bash scripts/check.sh

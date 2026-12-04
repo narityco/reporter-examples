@@ -5,7 +5,7 @@ work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 mkdir "$work/saved" "$work/sqlite" "$work/fail"
 
-# Both projects use the pinned public package and the matching provider DLLs.
+# Both projects restore the pinned public SDK and adapter packages.
 dotnet restore "$root/FirstPdf.csproj"
 dotnet restore "$root/database/DatabasePdf.csproj"
 dotnet build "$root/database/DatabasePdf.csproj" --no-restore -warnaserror
