@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RestorePackagesPath>$(MSBuildThisFileDirectory)../packages-cache/public</RestorePackagesPath>
+    <RestoreConfigFile>$(MSBuildThisFileDirectory)../nuget.config</RestoreConfigFile>
+    <ProviderDirectory>$(MSBuildThisFileDirectory)../providers</ProviderDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <PackageReference Include="Narity.Reporter" Version="[0.34.0]" />
+    <PackageReference Include="Npgsql" Version="[10.0.3]" />
+    <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="[23.26.400]" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="[10.0.14]" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="[7.1.1]" />
+    <Reference Include="Reporter.Db.Postgres">
+      <HintPath>$(ProviderDirectory)/Reporter.Db.Postgres.dll</HintPath>
+    </Reference>
+    <Reference Include="Reporter.Db.Oracle">
+      <HintPath>$(ProviderDirectory)/Reporter.Db.Oracle.dll</HintPath>
+    </Reference>
+    <Reference Include="Reporter.Db.Sqlite">
+      <HintPath>$(ProviderDirectory)/Reporter.Db.Sqlite.dll</HintPath>
+    </Reference>
+    <Reference Include="Reporter.Db.SqlServer">
+      <HintPath>$(ProviderDirectory)/Reporter.Db.SqlServer.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../order-summary.rpt" Link="order-summary.rpt" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="seed/sqlite.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CheckReporterProviders" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(ProviderDirectory)/Reporter.Db.Postgres.dll') Or !Exists('$(ProviderDirectory)/Reporter.Db.Oracle.dll') Or !Exists('$(ProviderDirectory)/Reporter.Db.Sqlite.dll') Or !Exists('$(ProviderDirectory)/Reporter.Db.SqlServer.dll')"
+           Text="Extract all four Reporter.Db.* DLLs from Reporter-libraries-0.34.0.zip into the providers folder. See README.md." />
+  </Target>
+</Project>

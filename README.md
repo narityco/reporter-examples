@@ -1,53 +1,159 @@
 # Render a report to PDF with Narity Reporter
 
-Run this .NET 10 example on Windows, Linux, or macOS.
-It renders `order-summary.rpt`, a Crystal report containing three fictional orders and a total.
-The report includes its saved data.
-No database or SAP runtime is required for the sample.
+Run these .NET 10 examples on Windows, Linux, or macOS.
+The examples render `order-summary.rpt`, a Crystal report containing three fictional orders and a total.
+Choose saved data or a live database.
+No SAP runtime is required.
 
 ## Get the SDK
 
-Install the .NET 10 SDK. This project restores `Narity.Reporter` 0.33.1 from NuGet.org.
+Install the .NET 10 SDK.
+The projects restore `Narity.Reporter` version 0.34.0 from NuGet.org.
+They use the project-local `nuget.config` and `packages-cache/public` cache.
 
 The example's MIT licence covers its code and fictional sample. The Reporter SDK has separate commercial terms.
 
-## Render the sample
+## Render the sample with saved data
 
 Run these commands from the example folder:
 
 ```sh
-dotnet restore --packages ./packages-cache
-dotnet run --no-restore
+dotnet restore FirstPdf.csproj
+dotnet run --project FirstPdf.csproj --no-restore
 ```
 
 Open `out.pdf`. Expect one page titled **Order summary**, containing ORD-1001, ORD-1002, and ORD-1003.
 The total is 444.50.
-Compare it with `expected.pdf`.
+Compare the layout and values with `expected.pdf`.
 The SAP Crystal Reports runtime authored the sample and generated `expected.pdf` from its saved data.
 Both files come from Reporter's [synthetic order summary](https://github.com/narityco/reporter/tree/main/samples/synthetic-order-summary).
 The sample contains invented data and no customer records.
-Reporter adds a watermark until you [activate a Reporter licence](https://reporter.narity.com/licence.html).
 
-## Render your own Crystal report
+### Activate the SDK
+
+Without a valid licence, Reporter adds an `UNLICENSED COPY` watermark.
+For clean output, sign in to [your Reporter account](https://reporter.narity.com/portal.html) to download `reporter.lic`.
+Set `REPORTER_LICENSE` to the file's path at runtime. For example, in Bash or zsh:
+
+```sh
+export REPORTER_LICENSE=/path/to/reporter.lic
+```
+
+In PowerShell:
+
+```powershell
+$env:REPORTER_LICENSE = 'C:\path\reporter.lic'
+```
+
+Keep the licence file private. Do not commit it or copy it into a container image.
+The same activation works for both examples.
+
+### Render your own saved-data report
 
 Keep your report on your machine. Pass the path to an `.rpt` file saved with data:
 
 ```sh
-dotnet run --no-restore -- /path/to/report.rpt
+dotnet run --project FirstPdf.csproj --no-restore -- /path/to/report.rpt
 ```
 
-On Windows, pass a Windows path instead. The command writes `out.pdf` in the current directory.
+On Windows, pass a Windows path instead.
+The command writes `out.pdf` in the current directory, replacing the previous example output.
 It uses the report's saved rows and saved parameter values.
 Compare the result with the PDF from Crystal using the same data and parameters.
 
-Reports without saved data need a database provider or rows supplied by your application.
-SQL Command reports need supplied rows.
-The SDK targets .NET 10. It cannot be referenced directly from earlier .NET applications.
-Reporter is in preview. Check fonts, pagination, formulas, subreports, and totals before replacing a reporting workload.
+## Render the sample with live database data
+
+The database example uses the same fictional report and fetches rows from the selected database provider.
+The core SDK excludes the optional providers and their drivers.
+
+### Set up the providers
+
+1. Download the [matching 0.34.0 libraries ZIP](https://reporter.narity.com/api/sdk/0.34.0/Reporter-libraries-0.34.0.zip).
+2. Create a `providers` folder beside `FirstPdf.csproj`.
+3. Extract these four files from the ZIP into `providers`:
+   - `Reporter.Db.Postgres.dll`
+   - `Reporter.Db.Oracle.dll`
+   - `Reporter.Db.Sqlite.dll`
+   - `Reporter.Db.SqlServer.dll`
+4. Restore the database project. It restores the matching driver packages from NuGet.org.
+
+```sh
+dotnet restore database/DatabasePdf.csproj
+dotnet build database/DatabasePdf.csproj --no-restore
+```
+
+The project references the core SDK from NuGet.org. Do not extract the other SDK assemblies from the libraries ZIP.
+Keep the provider assemblies at the same version as the SDK.
+
+### Run SQLite without a server
+
+```sh
+dotnet run --project database/DatabasePdf.csproj --no-restore -- sqlite-sample
+```
+
+This mode creates a private in-memory SQLite database and loads the fictional rows from `database/seed/sqlite.sql`.
+It discards the database when the run ends. It does not create or change an existing database file.
+Open `out.pdf`. Expect the same three orders and total. Live query row order can differ from saved data.
+
+### Run against a test database
+
+Choose a new, empty test database or schema. Run the matching seed script with your database client.
+Each script creates one `ORDERS` table with the columns and fictional rows expected by the sample report.
+Do not run the script in a schema containing an existing `ORDERS` table.
+
+| Mode | Seed script | Setup |
+| --- | --- | --- |
+| `postgres` | [postgres.sql](database/seed/postgres.sql) | Run in a test schema on the connection's search path. Keep the quoted uppercase names. |
+| `oracle` | [oracle.sql](database/seed/oracle.sql) | Run in the connected test user's schema. |
+| `sqlite` | [sqlite.sql](database/seed/sqlite.sql) | Run in a new SQLite database file. The example opens the existing file read-only. |
+| `sqlserver` | [sqlserver.sql](database/seed/sqlserver.sql) | Run in a test database and the user's default schema. |
+
+Give the rendering account read-only access to the new table.
+Make `ORDERS` available without a schema prefix.
+Configure the rendering account's search path, current schema or synonym, or default schema.
+Set `REPORTER_DB_CONNECTION` to your driver's connection string in your local secret store or shell.
+Do not pass the connection string as a command-line argument or commit it to the repository.
+The example does not print connection details or driver exception messages.
+SQLite live mode requires an existing database file and never creates one.
+
+Run the command for your provider:
+
+```sh
+dotnet run --project database/DatabasePdf.csproj --no-restore -- postgres
+dotnet run --project database/DatabasePdf.csproj --no-restore -- oracle
+dotnet run --project database/DatabasePdf.csproj --no-restore -- sqlite
+dotnet run --project database/DatabasePdf.csproj --no-restore -- sqlserver
+```
+
+Each run fetches live rows and writes `out.pdf` in the current directory.
+Check that the three orders and total match the sample values:
+
+| ID | Customer | Amount |
+| --- | --- | ---: |
+| ORD-1001 | Example Orchard | 125.00 |
+| ORD-1002 | Sample Workshop | 79.50 |
+| ORD-1003 | Demo Bakery | 240.00 |
+| | Total | 444.50 |
+
+### Render your own database report
+
+Use a test database with the tables and columns your report declares.
+Pass the report path after the provider name, then supply any required report parameters in `NAME=VALUE` form.
+For example:
+
+```sh
+dotnet run --project database/DatabasePdf.csproj --no-restore -- postgres /path/to/report.rpt 'Period=2026'
+```
+
+Replace `Period` with your report's parameter name and supply its value. The fictional sample has no parameters.
+Repeat a name for a multi-value parameter. Quote values containing spaces according to your shell.
+The database example resolves supplied parameters and does not reuse saved parameter values.
+It demonstrates ordinary table-backed reports; it does not configure a stored procedure callback.
+See [database providers and supplied rows](https://reporter.narity.com/examples.html#database-providers) for other integrations.
 
 ## Run on Linux with Docker
 
-Use a Linux container engine and run:
+Use a Linux container engine to run the saved-data example:
 
 ```sh
 docker build -t reporter-first-pdf .
@@ -56,6 +162,15 @@ docker run --rm -v "$PWD:/work" reporter-first-pdf
 
 Run the Docker commands from a POSIX shell, such as Bash or zsh.
 The mounted folder receives `out.pdf`.
+The image contains only the application and its standard SDK dependencies.
+For clean output, mount the licence file read-only at runtime:
+
+```sh
+docker run --rm -v "$PWD:/work" \
+  -v /path/to/reporter.lic:/run/reporter.lic:ro \
+  -e REPORTER_LICENSE=/run/reporter.lic reporter-first-pdf
+```
+
 To render your saved report, put it in that folder and append its filename:
 
 ```sh
@@ -65,7 +180,22 @@ docker run --rm -v "$PWD:/work" reporter-first-pdf report.rpt
 The default image includes ICU and Reporter includes fallback fonts.
 Supply the report's original fonts when their licences allow it, then repeat your output comparison on Linux.
 
+## Check the examples
+
+After extracting the provider DLLs, run the smoke check from Bash:
+
+```sh
+bash scripts/check.sh
+```
+
+The check restores and builds both projects, then runs the saved-data and in-memory SQLite examples in temporary directories.
+It checks the PDF text when `pdftotext` is installed and checks input errors without contacting a server.
+It never creates or seeds a live database.
+
 ## Next steps
+
+The SDK targets .NET 10. It cannot be referenced directly from earlier .NET applications.
+Reporter is in preview. Check fonts, pagination, formulas, subreports, and totals before replacing a reporting workload.
 
 - [Data providers and supplied rows](https://reporter.narity.com/examples.html?utm_source=example&utm_medium=repository&utm_campaign=discoverability#database-providers)
 - [Compatibility and known limitations](https://reporter.narity.com/compatibility.html)
