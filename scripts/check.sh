@@ -3,12 +3,14 @@ set -euo pipefail
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
-mkdir "$work/saved" "$work/sqlite" "$work/fail"
+mkdir "$work/saved" "$work/provided" "$work/sqlite" "$work/fail"
 
-# Both projects restore the pinned public SDK and adapter packages.
+# All projects restore the pinned public SDK and adapter packages.
 dotnet restore "$root/FirstPdf.csproj"
+dotnet restore "$root/provided/ProvidedPdf.csproj"
 dotnet restore "$root/database/DatabasePdf.csproj"
 dotnet build "$root/database/DatabasePdf.csproj" --no-restore -warnaserror
+dotnet build "$root/provided/ProvidedPdf.csproj" --no-restore -warnaserror
 dotnet build "$root/FirstPdf.csproj" --no-restore -warnaserror
 (
   cd "$work/saved"
@@ -17,6 +19,10 @@ dotnet build "$root/FirstPdf.csproj" --no-restore -warnaserror
 (
   cd "$work/sqlite"
   dotnet run --project "$root/database/DatabasePdf.csproj" --no-build --no-restore -- sqlite-sample
+)
+(
+  cd "$work/provided"
+  dotnet run --project "$root/provided/ProvidedPdf.csproj" --no-build --no-restore
 )
 
 for pdf in "$work/saved/out.pdf" "$work/sqlite/out.pdf"; do
@@ -30,6 +36,19 @@ for pdf in "$work/saved/out.pdf" "$work/sqlite/out.pdf"; do
     printf '%s\n' "$words" | grep -Eq 'TOTAL.*444\.50'
   fi
 done
+pdf="$work/provided/out.pdf"
+test -s "$pdf"
+test "$(head -c 5 "$pdf")" = '%PDF-'
+if command -v pdftotext >/dev/null 2>&1; then
+  words=$(pdftotext -layout "$pdf" -)
+  printf '%s\n' "$words" | grep -Eq 'ORD-2001.*Provided Orchard.*123\.45'
+  printf '%s\n' "$words" | grep -Eq 'ORD-2002.*Provided Workshop.*67\.89'
+  printf '%s\n' "$words" | grep -Eq 'TOTAL.*191\.34'
+  if printf '%s\n' "$words" | grep -Eq 'ORD-100[123]|444\.50'; then
+    echo "The provided-data render replayed saved data." >&2
+    exit 1
+  fi
+fi
 if ! command -v pdftotext >/dev/null 2>&1; then
   echo "pdftotext not installed; checked PDF files, not text."
 fi
@@ -115,4 +134,4 @@ else
   echo "sqlite3 not installed; skipped the existing-table and live-file checks."
 fi
 
-echo "Saved-data and SQLite examples passed. No external database server contacted."
+echo "Saved-data, provided-data, and SQLite examples passed. No external database server contacted."

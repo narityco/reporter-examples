@@ -2,7 +2,7 @@
 
 Run these .NET 10 examples on Windows, Linux, or macOS.
 The examples render `order-summary.rpt`, a Crystal report containing three fictional orders and a total.
-Choose saved data or a live database.
+Choose saved data, application-provided data, or a live database.
 No SAP runtime is required.
 
 ## Get the SDK
@@ -46,7 +46,7 @@ $env:REPORTER_LICENSE = 'C:\path\reporter.lic'
 ```
 
 Keep the licence file private. Do not commit it or copy it into a container image.
-The same activation works for both examples.
+The same activation works for all examples.
 
 ### Render your own saved-data report
 
@@ -60,6 +60,41 @@ On Windows, pass a Windows path instead.
 The command writes `out.pdf` in the current directory, replacing the previous example output.
 It uses the report's saved rows and saved parameter values.
 Compare the result with the PDF from Crystal using the same data and parameters.
+
+### Inspect the report as JSON
+
+The SDK can convert the binary report into a JSON report definition:
+
+```csharp
+using Reporter.Model;
+using Reporter.Rpt;
+
+ReportModel model = ReportModelBuilder.FromRpt("order-summary.rpt");
+File.WriteAllText("order-summary.json", ReportModel.ToJson(model));
+```
+
+See [order-summary.json](order-summary.json), generated with Reporter 0.34.0.
+It contains the report's layout, field definitions, summaries, and saved rows.
+The examples still load the original RPT file.
+
+## Render the sample with application-provided data
+
+Run the provided-data example from the example folder:
+
+```sh
+dotnet run --project provided/ProvidedPdf.csproj
+```
+
+Open `out.pdf`. Expect two different orders and a total of 191.34.
+The example loads the same `order-summary.rpt` report definition.
+It replaces the saved rows with data supplied by the application. No database is required.
+
+The example constructs a `SavedRows` value with the three report fields.
+Use qualified column names, such as `ORDERS.AMOUNT`, in the report's schema.
+Format numeric values as strings using the invariant culture.
+The custom `IRowSource` returns those rows to `ReportDataBinder`.
+The binder applies the report's record selection because the source sets `SelectionApplied` to `false`.
+Reporter calculates the total from the supplied rows.
 
 ## Render the sample with live database data
 
@@ -190,7 +225,7 @@ Run the smoke check from Bash:
 bash scripts/check.sh
 ```
 
-The check restores and builds both projects, then runs the saved-data and in-memory SQLite examples in temporary directories.
+The check restores and builds all projects, then runs the saved-data, provided-data, and in-memory SQLite examples in temporary directories.
 It checks the PDF text when `pdftotext` is installed and checks input errors without contacting a server.
 With the `sqlite3` command, it also checks that a failed seed leaves an existing test table unchanged.
 It renders changed fictional values from a disposable database file and checks that the file's rows stay unchanged.
@@ -199,7 +234,7 @@ It never creates or seeds a live database.
 ## Maintain the examples
 
 On each Reporter SDK release, update the example projects and README to the new published NuGet version.
-Update `FirstPdf.csproj` and all four adapter references in `database/DatabasePdf.csproj` together.
+Update `FirstPdf.csproj`, `provided/ProvidedPdf.csproj`, and all four adapter references in `database/DatabasePdf.csproj` together.
 Verify that all five packages are available on NuGet.org, then run `bash scripts/check.sh` in a fresh checkout before merging the update.
 
 ## Next steps
