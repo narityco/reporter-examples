@@ -196,6 +196,12 @@ With the `sqlite3` command, it also checks that a failed seed leaves an existing
 It renders changed fictional values from a disposable database file and checks that the file's rows stay unchanged.
 It never creates or seeds a live database.
 
+## Maintain the examples
+
+On each Reporter SDK release, update the example projects and README to the new published NuGet version.
+Update `FirstPdf.csproj` and all four adapter references in `database/DatabasePdf.csproj` together.
+Verify that all five packages are available on NuGet.org, then run `bash scripts/check.sh` in a fresh checkout before merging the update.
+
 ## Next steps
 
 The SDK targets .NET 10. It cannot be referenced directly from earlier .NET applications.
