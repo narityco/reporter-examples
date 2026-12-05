@@ -8,7 +8,7 @@ No SAP runtime is required.
 ## Get the SDK
 
 Install the .NET 10 SDK.
-The projects restore `Narity.Reporter` version 0.34.0 from NuGet.org.
+The projects restore `Narity.Reporter` version 0.35.0 from NuGet.org.
 They use the project-local `nuget.config` and `packages-cache/public` cache.
 
 The example's MIT licence covers its code and fictional sample. The Reporter SDK has separate commercial terms.
@@ -89,12 +89,12 @@ Open `out.pdf`. Expect two different orders and a total of 191.34.
 The example loads the same `order-summary.rpt` report definition.
 It replaces the saved rows with data supplied by the application. No database is required.
 
-The example constructs a `SavedRows` value with the three report fields.
-Use qualified column names, such as `ORDERS.AMOUNT`, in the report's schema.
-Format numeric values as strings using the invariant culture.
-The custom `IRowSource` returns those rows to `ReportDataBinder`.
-The binder applies the report's record selection because the source sets `SelectionApplied` to `false`.
+The example creates a `System.Data.DataTable` with the report's table alias, `ORDERS`.
+Use the report's unqualified field names as column names, such as `AMOUNT`.
+Supply typed .NET values, including decimal amounts.
+`DataTableRowSource` passes the rows to `ReportDataBinder`, which applies record selection.
 Reporter calculates the total from the supplied rows.
+For reports with joins, multiple tables, or subreports, implement a custom `IRowSource`.
 
 ## Render the sample with live database data
 
