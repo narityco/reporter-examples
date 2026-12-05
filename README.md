@@ -89,12 +89,12 @@ Open `out.pdf`. Expect two different orders and a total of 191.34.
 The example loads the same `order-summary.rpt` report definition.
 It replaces the saved rows with data supplied by the application. No database is required.
 
-The example constructs a `SavedRows` value with the three report fields.
-Use qualified column names, such as `ORDERS.AMOUNT`, in the report's schema.
-Format numeric values as strings using the invariant culture.
-The custom `IRowSource` returns those rows to `ReportDataBinder`.
-The binder applies the report's record selection because the source sets `SelectionApplied` to `false`.
+The example creates a `System.Data.DataTable` with the report's table alias, `ORDERS`.
+Use the report's unqualified field names as column names, such as `AMOUNT`.
+Supply typed .NET values, including decimal amounts.
+`DataTableRowSource` passes the rows to `ReportDataBinder`, which applies record selection.
 Reporter calculates the total from the supplied rows.
+For reports with joins, multiple tables, or subreports, implement a custom `IRowSource`.
 
 ## Render the sample with live database data
 
