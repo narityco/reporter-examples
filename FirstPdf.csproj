@@ -9,7 +9,7 @@
     <DefaultItemExcludes>$(DefaultItemExcludes);database/**;provided/**;providers/**;packages-cache/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Narity.Reporter" Version="[0.34.0]" />
+    <PackageReference Include="Narity.Reporter" Version="[0.35.0]" />
   </ItemGroup>
   <ItemGroup>
     <None Update="order-summary.rpt" CopyToOutputDirectory="PreserveNewest" />

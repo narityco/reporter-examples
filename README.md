@@ -8,7 +8,7 @@ No SAP runtime is required.
 ## Get the SDK
 
 Install the .NET 10 SDK.
-The projects restore `Narity.Reporter` version 0.34.0 from NuGet.org.
+The projects restore `Narity.Reporter` version 0.35.0 from NuGet.org.
 They use the project-local `nuget.config` and `packages-cache/public` cache.
 
 The example's MIT licence covers its code and fictional sample. The Reporter SDK has separate commercial terms.

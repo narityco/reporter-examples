@@ -8,10 +8,10 @@
     <RestoreConfigFile>$(MSBuildThisFileDirectory)../nuget.config</RestoreConfigFile>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Narity.Reporter.Db.Postgres" Version="[0.34.0]" />
-    <PackageReference Include="Narity.Reporter.Db.Oracle" Version="[0.34.0]" />
-    <PackageReference Include="Narity.Reporter.Db.Sqlite" Version="[0.34.0]" />
-    <PackageReference Include="Narity.Reporter.Db.SqlServer" Version="[0.34.0]" />
+    <PackageReference Include="Narity.Reporter.Db.Postgres" Version="[0.35.0]" />
+    <PackageReference Include="Narity.Reporter.Db.Oracle" Version="[0.35.0]" />
+    <PackageReference Include="Narity.Reporter.Db.Sqlite" Version="[0.35.0]" />
+    <PackageReference Include="Narity.Reporter.Db.SqlServer" Version="[0.35.0]" />
   </ItemGroup>
   <ItemGroup>
     <None Include="../order-summary.rpt" Link="order-summary.rpt" CopyToOutputDirectory="PreserveNewest" />
