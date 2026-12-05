@@ -24,9 +24,9 @@ dotnet run --project FirstPdf.csproj --no-restore
 
 Open `out.pdf`. Expect one page titled **Order summary**, containing ORD-1001, ORD-1002, and ORD-1003.
 The total is 444.50.
-Compare the layout and values with `expected.pdf`.
-The SAP Crystal Reports runtime authored the sample and generated `expected.pdf` from its saved data.
-Both files come from Reporter's [synthetic order summary](https://github.com/narityco/reporter/tree/main/samples/synthetic-order-summary).
+Compare the layout and values with [expected.pdf](expected.pdf).
+Both files come from Reporter's synthetic order summary.
+The SAP Crystal Reports runtime authored [order-summary.rpt](order-summary.rpt) and generated the reference PDF from its saved data.
 The sample contains invented data and no customer records.
 
 ### Activate the SDK
