@@ -89,12 +89,31 @@ Open `out.pdf`. Expect two different orders and a total of 191.34.
 The example loads the same `order-summary.rpt` report definition.
 It replaces the saved rows with data supplied by the application. No database is required.
 
-The example creates a `System.Data.DataTable` with the report's table alias, `ORDERS`.
+The example constructs a `SavedRows` value with the three report fields.
+Use qualified column names, such as `ORDERS.AMOUNT`, in the report's schema.
+Format numeric values as strings using the invariant culture.
+The custom `IRowSource` returns those rows to `ReportDataBinder`.
+The binder applies the report's record selection because the source sets `SelectionApplied` to `false`.
+Reporter calculates the total from the supplied rows.
+
+### Supply a DataTable
+
+Use `DataTableRowSource` when migrating Crystal Reports applications that pass a `DataTable` to `ReportDocument.SetDataSource`.
+
+```sh
+dotnet run --project datatable/DataTablePdf.csproj
+```
+
+Open `out.pdf`. Expect the same two application-provided orders and total of 191.34.
+The example loads `order-summary.rpt` without using its saved rows.
+Create a `System.Data.DataTable` with the report's table alias, `ORDERS`.
 Use the report's unqualified field names as column names, such as `AMOUNT`.
 Supply typed .NET values, including decimal amounts.
 `DataTableRowSource` passes the rows to `ReportDataBinder`, which applies record selection.
-Reporter calculates the total from the supplied rows.
+This source supports single-table reports without subreports and does not execute SQL expressions.
 For reports with joins, multiple tables, or subreports, implement a custom `IRowSource`.
+In version 0.35.0, group selection can omit valid groups if it uses a field absent from the report's `DatabaseFields` list.
+For these reports, use a custom `IRowSource` that supplies the field.
 
 ## Render the sample with live database data
 
@@ -225,7 +244,8 @@ Run the smoke check from Bash:
 bash scripts/check.sh
 ```
 
-The check restores and builds all projects, then runs the saved-data, provided-data, and in-memory SQLite examples in temporary directories.
+The check restores and builds all projects.
+It runs the saved-data, provided-data, DataTable, and in-memory SQLite examples in temporary directories.
 It checks the PDF text when `pdftotext` is installed and checks input errors without contacting a server.
 With the `sqlite3` command, it also checks that a failed seed leaves an existing test table unchanged.
 It renders changed fictional values from a disposable database file and checks that the file's rows stay unchanged.
@@ -234,7 +254,8 @@ It never creates or seeds a live database.
 ## Maintain the examples
 
 On each Reporter SDK release, update the example projects and README to the new published NuGet version.
-Update `FirstPdf.csproj`, `provided/ProvidedPdf.csproj`, and all four adapter references in `database/DatabasePdf.csproj` together.
+Update `FirstPdf.csproj`, `provided/ProvidedPdf.csproj`, and `datatable/DataTablePdf.csproj`.
+Update all four adapter references in `database/DatabasePdf.csproj` at the same time.
 Verify that all five packages are available on NuGet.org, then run `bash scripts/check.sh` in a fresh checkout before merging the update.
 
 ## Next steps
