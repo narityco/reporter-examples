@@ -50,6 +50,10 @@ for pdf in "$work/provided/out.pdf" "$work/datatable/out.pdf"; do
     printf '%s\n' "$words" | grep -Eq 'ORD-2001.*Provided Orchard.*123\.45'
     printf '%s\n' "$words" | grep -Eq 'ORD-2002.*Provided Workshop.*67\.89'
     printf '%s\n' "$words" | grep -Eq 'TOTAL.*191\.34'
+    if [[ $(printf '%s\n' "$words" | grep -Ec '^[[:space:]]*ORD-[[:digit:]]+([[:space:]]|$)') -ne 2 ]]; then
+      echo "Expected exactly two order detail lines." >&2
+      exit 1
+    fi
     if printf '%s\n' "$words" | grep -Eq 'ORD-100[123]|444\.50'; then
       echo "An application-provided render replayed saved data." >&2
       exit 1
