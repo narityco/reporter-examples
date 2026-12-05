@@ -1,0 +1,1586 @@
+{
+  "SchemaVersion": 1,
+  "DatabaseFields": [
+    {
+      "Name": "ID",
+      "ValueType": "String",
+      "Length": 65534,
+      "QualifiedName": "ORDERS.ID"
+    },
+    {
+      "Name": "CUSTOMER",
+      "ValueType": "String",
+      "Length": 65534,
+      "QualifiedName": "ORDERS.CUSTOMER"
+    },
+    {
+      "Name": "AMOUNT",
+      "ValueType": "Number",
+      "Length": 8,
+      "QualifiedName": "ORDERS.AMOUNT"
+    }
+  ],
+  "Formulas": [
+    {
+      "Name": "Record Selection",
+      "ResultType": "Boolean",
+      "Text": ""
+    },
+    {
+      "Name": "Group Selection",
+      "ResultType": "Boolean",
+      "Text": ""
+    },
+    {
+      "Name": "Saved Data Selection",
+      "ResultType": "Boolean",
+      "Text": ""
+    }
+  ],
+  "RecordSelection": "",
+  "Groups": [],
+  "SpecifiedOrderValues": [],
+  "Areas": [
+    {
+      "Kind": "ReportHeader",
+      "Format": {
+        "Suppress": false,
+        "NewPageBefore": true,
+        "NewPageAfter": false,
+        "KeepTogether": false,
+        "PrintAtBottom": false,
+        "ResetPageNumberAfter": false,
+        "SuppressIfBlank": false,
+        "UnderlaySection": false,
+        "BackgroundColor": null,
+        "HideForDrillDown": false
+      },
+      "Conditions": [],
+      "Sections": [
+        {
+          "Format": {
+            "Suppress": false,
+            "NewPageBefore": false,
+            "NewPageAfter": false,
+            "KeepTogether": true,
+            "PrintAtBottom": false,
+            "ResetPageNumberAfter": false,
+            "SuppressIfBlank": false,
+            "UnderlaySection": false,
+            "BackgroundColor": null,
+            "HideForDrillDown": false
+          },
+          "Conditions": [],
+          "Height": 900,
+          "Objects": [
+            {
+              "Name": "Title",
+              "Kind": "Text",
+              "Bounds": {
+                "Left": 0,
+                "Top": 0,
+                "Width": 6000,
+                "Height": 540
+              },
+              "Border": {
+                "BorderColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0,
+                  "A": 255
+                },
+                "BackgroundColor": null,
+                "Top": "NoLine",
+                "Bottom": "NoLine",
+                "Left": "NoLine",
+                "Right": "NoLine",
+                "HasDropShadow": false,
+                "TightHorizontal": false,
+                "LineWidth": 20,
+                "CornerEllipseWidth": 0,
+                "CornerEllipseHeight": 0
+              },
+              "FontName": "Arial",
+              "FontSizePt": 18,
+              "FontBold": true,
+              "FontColor": {
+                "R": 0,
+                "G": 0,
+                "B": 0,
+                "A": 255
+              },
+              "CanGrow": false,
+              "Alignment": "LeftAlign",
+              "Conditions": [],
+              "Text": "Order summary",
+              "DataSource": null,
+              "ValueType": null,
+              "SubreportIndex": null,
+              "SubreportOnDemand": null,
+              "TextInterpretation": null,
+              "WordWrap": null,
+              "UseSystemDefaults": null,
+              "NumericFormat": null,
+              "CurrencyNumericFormat": null,
+              "EndSectionIndex": null,
+              "FontFamilyKind": "Roman",
+              "Suppress": false,
+              "Picture": null,
+              "Paragraphs": [
+                {
+                  "Runs": [
+                    {
+                      "Text": "Order summary",
+                      "FontName": "Arial",
+                      "FontSizePt": 18,
+                      "FontBold": true,
+                      "FontItalic": false,
+                      "FontUnderline": false,
+                      "FontFamilyKind": "Roman"
+                    }
+                  ],
+                  "Alignment": "LeftAlign",
+                  "LeftIndent": 0,
+                  "RightIndent": 0,
+                  "FirstLineIndent": 0
+                }
+              ],
+              "Chart": null,
+              "BooleanFormat": null,
+              "DateFormat": null,
+              "TimeFormat": null,
+              "DateTimeFormat": null,
+              "StringFormat": null,
+              "SummaryIndex": null,
+              "CrossTab": null,
+              "EndSectionBottom": null,
+              "ExtendToBottomOfSection": null
+            },
+            {
+              "Name": "Subtitle",
+              "Kind": "Text",
+              "Bounds": {
+                "Left": 0,
+                "Top": 600,
+                "Width": 6000,
+                "Height": 300
+              },
+              "Border": {
+                "BorderColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0,
+                  "A": 255
+                },
+                "BackgroundColor": null,
+                "Top": "NoLine",
+                "Bottom": "NoLine",
+                "Left": "NoLine",
+                "Right": "NoLine",
+                "HasDropShadow": false,
+                "TightHorizontal": false,
+                "LineWidth": 20,
+                "CornerEllipseWidth": 0,
+                "CornerEllipseHeight": 0
+              },
+              "FontName": "Arial",
+              "FontSizePt": 10,
+              "FontBold": false,
+              "FontColor": {
+                "R": 0,
+                "G": 0,
+                "B": 0,
+                "A": 255
+              },
+              "CanGrow": false,
+              "Alignment": "LeftAlign",
+              "Conditions": [],
+              "Text": "Synthetic data - no customer records",
+              "DataSource": null,
+              "ValueType": null,
+              "SubreportIndex": null,
+              "SubreportOnDemand": null,
+              "TextInterpretation": null,
+              "WordWrap": null,
+              "UseSystemDefaults": null,
+              "NumericFormat": null,
+              "CurrencyNumericFormat": null,
+              "EndSectionIndex": null,
+              "FontFamilyKind": "Roman",
+              "Suppress": false,
+              "Picture": null,
+              "Paragraphs": [
+                {
+                  "Runs": [
+                    {
+                      "Text": "Synthetic data - no customer records",
+                      "FontName": "Arial",
+                      "FontSizePt": 10,
+                      "FontBold": false,
+                      "FontItalic": false,
+                      "FontUnderline": false,
+                      "FontFamilyKind": "Roman"
+                    }
+                  ],
+                  "Alignment": "LeftAlign",
+                  "LeftIndent": 0,
+                  "RightIndent": 0,
+                  "FirstLineIndent": 0
+                }
+              ],
+              "Chart": null,
+              "BooleanFormat": null,
+              "DateFormat": null,
+              "TimeFormat": null,
+              "DateTimeFormat": null,
+              "StringFormat": null,
+              "SummaryIndex": null,
+              "CrossTab": null,
+              "EndSectionBottom": null,
+              "ExtendToBottomOfSection": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Kind": "PageHeader",
+      "Format": {
+        "Suppress": false,
+        "NewPageBefore": false,
+        "NewPageAfter": false,
+        "KeepTogether": true,
+        "PrintAtBottom": false,
+        "ResetPageNumberAfter": false,
+        "SuppressIfBlank": false,
+        "UnderlaySection": false,
+        "BackgroundColor": null,
+        "HideForDrillDown": false
+      },
+      "Conditions": [],
+      "Sections": [
+        {
+          "Format": {
+            "Suppress": false,
+            "NewPageBefore": false,
+            "NewPageAfter": false,
+            "KeepTogether": true,
+            "PrintAtBottom": false,
+            "ResetPageNumberAfter": false,
+            "SuppressIfBlank": false,
+            "UnderlaySection": false,
+            "BackgroundColor": null,
+            "HideForDrillDown": false
+          },
+          "Conditions": [],
+          "Height": 600,
+          "Objects": [
+            {
+              "Name": "OrderHeading",
+              "Kind": "Text",
+              "Bounds": {
+                "Left": 0,
+                "Top": 0,
+                "Width": 2400,
+                "Height": 270
+              },
+              "Border": {
+                "BorderColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0,
+                  "A": 255
+                },
+                "BackgroundColor": null,
+                "Top": "NoLine",
+                "Bottom": "NoLine",
+                "Left": "NoLine",
+                "Right": "NoLine",
+                "HasDropShadow": false,
+                "TightHorizontal": false,
+                "LineWidth": 20,
+                "CornerEllipseWidth": 0,
+                "CornerEllipseHeight": 0
+              },
+              "FontName": "Arial",
+              "FontSizePt": 9,
+              "FontBold": true,
+              "FontColor": {
+                "R": 0,
+                "G": 0,
+                "B": 0,
+                "A": 255
+              },
+              "CanGrow": false,
+              "Alignment": "LeftAlign",
+              "Conditions": [],
+              "Text": "ORDER",
+              "DataSource": null,
+              "ValueType": null,
+              "SubreportIndex": null,
+              "SubreportOnDemand": null,
+              "TextInterpretation": null,
+              "WordWrap": null,
+              "UseSystemDefaults": null,
+              "NumericFormat": null,
+              "CurrencyNumericFormat": null,
+              "EndSectionIndex": null,
+              "FontFamilyKind": "Roman",
+              "Suppress": false,
+              "Picture": null,
+              "Paragraphs": [
+                {
+                  "Runs": [
+                    {
+                      "Text": "ORDER",
+                      "FontName": "Arial",
+                      "FontSizePt": 9,
+                      "FontBold": true,
+                      "FontItalic": false,
+                      "FontUnderline": false,
+                      "FontFamilyKind": "Roman"
+                    }
+                  ],
+                  "Alignment": "LeftAlign",
+                  "LeftIndent": 0,
+                  "RightIndent": 0,
+                  "FirstLineIndent": 0
+                }
+              ],
+              "Chart": null,
+              "BooleanFormat": null,
+              "DateFormat": null,
+              "TimeFormat": null,
+              "DateTimeFormat": null,
+              "StringFormat": null,
+              "SummaryIndex": null,
+              "CrossTab": null,
+              "EndSectionBottom": null,
+              "ExtendToBottomOfSection": null
+            },
+            {
+              "Name": "CustomerHeading",
+              "Kind": "Text",
+              "Bounds": {
+                "Left": 2600,
+                "Top": 0,
+                "Width": 3600,
+                "Height": 270
+              },
+              "Border": {
+                "BorderColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0,
+                  "A": 255
+                },
+                "BackgroundColor": null,
+                "Top": "NoLine",
+                "Bottom": "NoLine",
+                "Left": "NoLine",
+                "Right": "NoLine",
+                "HasDropShadow": false,
+                "TightHorizontal": false,
+                "LineWidth": 20,
+                "CornerEllipseWidth": 0,
+                "CornerEllipseHeight": 0
+              },
+              "FontName": "Arial",
+              "FontSizePt": 9,
+              "FontBold": true,
+              "FontColor": {
+                "R": 0,
+                "G": 0,
+                "B": 0,
+                "A": 255
+              },
+              "CanGrow": false,
+              "Alignment": "LeftAlign",
+              "Conditions": [],
+              "Text": "CUSTOMER",
+              "DataSource": null,
+              "ValueType": null,
+              "SubreportIndex": null,
+              "SubreportOnDemand": null,
+              "TextInterpretation": null,
+              "WordWrap": null,
+              "UseSystemDefaults": null,
+              "NumericFormat": null,
+              "CurrencyNumericFormat": null,
+              "EndSectionIndex": null,
+              "FontFamilyKind": "Roman",
+              "Suppress": false,
+              "Picture": null,
+              "Paragraphs": [
+                {
+                  "Runs": [
+                    {
+                      "Text": "CUSTOMER",
+                      "FontName": "Arial",
+                      "FontSizePt": 9,
+                      "FontBold": true,
+                      "FontItalic": false,
+                      "FontUnderline": false,
+                      "FontFamilyKind": "Roman"
+                    }
+                  ],
+                  "Alignment": "LeftAlign",
+                  "LeftIndent": 0,
+                  "RightIndent": 0,
+                  "FirstLineIndent": 0
+                }
+              ],
+              "Chart": null,
+              "BooleanFormat": null,
+              "DateFormat": null,
+              "TimeFormat": null,
+              "DateTimeFormat": null,
+              "StringFormat": null,
+              "SummaryIndex": null,
+              "CrossTab": null,
+              "EndSectionBottom": null,
+              "ExtendToBottomOfSection": null
+            },
+            {
+              "Name": "AmountHeading",
+              "Kind": "Text",
+              "Bounds": {
+                "Left": 6400,
+                "Top": 0,
+                "Width": 2000,
+                "Height": 270
+              },
+              "Border": {
+                "BorderColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0,
+                  "A": 255
+                },
+                "BackgroundColor": null,
+                "Top": "NoLine",
+                "Bottom": "NoLine",
+                "Left": "NoLine",
+                "Right": "NoLine",
+                "HasDropShadow": false,
+                "TightHorizontal": false,
+                "LineWidth": 20,
+                "CornerEllipseWidth": 0,
+                "CornerEllipseHeight": 0
+              },
+              "FontName": "Arial",
+              "FontSizePt": 9,
+              "FontBold": true,
+              "FontColor": {
+                "R": 0,
+                "G": 0,
+                "B": 0,
+                "A": 255
+              },
+              "CanGrow": false,
+              "Alignment": "LeftAlign",
+              "Conditions": [],
+              "Text": "AMOUNT (USD)",
+              "DataSource": null,
+              "ValueType": null,
+              "SubreportIndex": null,
+              "SubreportOnDemand": null,
+              "TextInterpretation": null,
+              "WordWrap": null,
+              "UseSystemDefaults": null,
+              "NumericFormat": null,
+              "CurrencyNumericFormat": null,
+              "EndSectionIndex": null,
+              "FontFamilyKind": "Roman",
+              "Suppress": false,
+              "Picture": null,
+              "Paragraphs": [
+                {
+                  "Runs": [
+                    {
+                      "Text": "AMOUNT (USD)",
+                      "FontName": "Arial",
+                      "FontSizePt": 9,
+                      "FontBold": true,
+                      "FontItalic": false,
+                      "FontUnderline": false,
+                      "FontFamilyKind": "Roman"
+                    }
+                  ],
+                  "Alignment": "LeftAlign",
+                  "LeftIndent": 0,
+                  "RightIndent": 0,
+                  "FirstLineIndent": 0
+                }
+              ],
+              "Chart": null,
+              "BooleanFormat": null,
+              "DateFormat": null,
+              "TimeFormat": null,
+              "DateTimeFormat": null,
+              "StringFormat": null,
+              "SummaryIndex": null,
+              "CrossTab": null,
+              "EndSectionBottom": null,
+              "ExtendToBottomOfSection": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Kind": "Detail",
+      "Format": {
+        "Suppress": false,
+        "NewPageBefore": false,
+        "NewPageAfter": false,
+        "KeepTogether": false,
+        "PrintAtBottom": false,
+        "ResetPageNumberAfter": false,
+        "SuppressIfBlank": false,
+        "UnderlaySection": false,
+        "BackgroundColor": null,
+        "HideForDrillDown": false
+      },
+      "Conditions": [],
+      "Sections": [
+        {
+          "Format": {
+            "Suppress": false,
+            "NewPageBefore": false,
+            "NewPageAfter": false,
+            "KeepTogether": true,
+            "PrintAtBottom": false,
+            "ResetPageNumberAfter": false,
+            "SuppressIfBlank": false,
+            "UnderlaySection": false,
+            "BackgroundColor": null,
+            "HideForDrillDown": false
+          },
+          "Conditions": [],
+          "Height": 300,
+          "Objects": [
+            {
+              "Name": "OrderId",
+              "Kind": "Field",
+              "Bounds": {
+                "Left": 0,
+                "Top": 0,
+                "Width": 2400,
+                "Height": 300
+              },
+              "Border": {
+                "BorderColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0,
+                  "A": 255
+                },
+                "BackgroundColor": null,
+                "Top": "NoLine",
+                "Bottom": "NoLine",
+                "Left": "NoLine",
+                "Right": "NoLine",
+                "HasDropShadow": false,
+                "TightHorizontal": false,
+                "LineWidth": 20,
+                "CornerEllipseWidth": 0,
+                "CornerEllipseHeight": 0
+              },
+              "FontName": "Arial",
+              "FontSizePt": 10,
+              "FontBold": false,
+              "FontColor": {
+                "R": 0,
+                "G": 0,
+                "B": 0,
+                "A": 255
+              },
+              "CanGrow": false,
+              "Alignment": "DefaultAlign",
+              "Conditions": [],
+              "Text": null,
+              "DataSource": "{ORDERS.ID}",
+              "ValueType": "Unknown",
+              "SubreportIndex": null,
+              "SubreportOnDemand": null,
+              "TextInterpretation": "Standard",
+              "WordWrap": true,
+              "UseSystemDefaults": true,
+              "NumericFormat": {
+                "DecimalPlaces": 2,
+                "ThousandsSeparator": true,
+                "SuppressIfZero": false,
+                "UseLeadingZero": true,
+                "DisplayReverseSign": false,
+                "OneCurrencySymbolPerPage": false,
+                "CurrencySymbolKind": 0,
+                "CurrencyPositionKind": 0,
+                "NegativeKind": 1,
+                "RoundingKind": 9,
+                "ThousandSymbol": ",",
+                "DecimalSymbol": ".",
+                "CurrencySymbolText": "",
+                "ZeroValueString": "\u003CDefault Format\u003E",
+                "Conditions": null
+              },
+              "CurrencyNumericFormat": {
+                "DecimalPlaces": 2,
+                "ThousandsSeparator": true,
+                "SuppressIfZero": false,
+                "UseLeadingZero": true,
+                "DisplayReverseSign": false,
+                "OneCurrencySymbolPerPage": false,
+                "CurrencySymbolKind": 2,
+                "CurrencyPositionKind": 1,
+                "NegativeKind": 3,
+                "RoundingKind": 9,
+                "ThousandSymbol": ",",
+                "DecimalSymbol": ".",
+                "CurrencySymbolText": "$",
+                "ZeroValueString": "\u003CDefault Format\u003E",
+                "Conditions": null
+              },
+              "EndSectionIndex": null,
+              "FontFamilyKind": "Roman",
+              "Suppress": false,
+              "Picture": null,
+              "Paragraphs": null,
+              "Chart": null,
+              "BooleanFormat": {
+                "OutputTypeKind": 0
+              },
+              "DateFormat": {
+                "DateOrderKind": 2,
+                "YearKind": 1,
+                "MonthKind": 0,
+                "DayKind": 0,
+                "DayOfWeekKind": 2,
+                "SystemDefaultKind": 1,
+                "EraKind": 2,
+                "CalendarKind": 1,
+                "ZeroSeparator": "",
+                "FirstSeparator": "/",
+                "SecondSeparator": "/",
+                "ThirdSeparator": "",
+                "DayOfWeekSeparator": "",
+                "DayOfWeekPosition": 0,
+                "DayOfWeekEnclosure": 0
+              },
+              "TimeFormat": {
+                "ClockBaseKind": 0,
+                "AmPmPlacementKind": 1,
+                "HourKind": 1,
+                "MinuteKind": 0,
+                "SecondKind": 0,
+                "AmDesignator": "AM",
+                "PmDesignator": "PM",
+                "HourMinuteSeparator": ":",
+                "MinuteSecondSeparator": ":"
+              },
+              "DateTimeFormat": {
+                "OrderKind": 0,
+                "Separator": "  "
+              },
+              "StringFormat": {
+                "WordWrap": true,
+                "FirstLineIndent": 0,
+                "LeftIndent": 0,
+                "RightIndent": 0,
+                "MaxLines": 0,
+                "TextInterpretation": "Standard",
+                "LineSpacingKind": 0,
+                "LineSpacingPitch": 65536,
+                "ReadingOrder": 0
+              },
+              "SummaryIndex": null,
+              "CrossTab": null,
+              "EndSectionBottom": null,
+              "ExtendToBottomOfSection": null,
+              "FontUnderline": false
+            },
+            {
+              "Name": "Customer",
+              "Kind": "Field",
+              "Bounds": {
+                "Left": 2600,
+                "Top": 0,
+                "Width": 3600,
+                "Height": 300
+              },
+              "Border": {
+                "BorderColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0,
+                  "A": 255
+                },
+                "BackgroundColor": null,
+                "Top": "NoLine",
+                "Bottom": "NoLine",
+                "Left": "NoLine",
+                "Right": "NoLine",
+                "HasDropShadow": false,
+                "TightHorizontal": false,
+                "LineWidth": 20,
+                "CornerEllipseWidth": 0,
+                "CornerEllipseHeight": 0
+              },
+              "FontName": "Arial",
+              "FontSizePt": 10,
+              "FontBold": false,
+              "FontColor": {
+                "R": 0,
+                "G": 0,
+                "B": 0,
+                "A": 255
+              },
+              "CanGrow": false,
+              "Alignment": "DefaultAlign",
+              "Conditions": [],
+              "Text": null,
+              "DataSource": "{ORDERS.CUSTOMER}",
+              "ValueType": "Unknown",
+              "SubreportIndex": null,
+              "SubreportOnDemand": null,
+              "TextInterpretation": "Standard",
+              "WordWrap": true,
+              "UseSystemDefaults": true,
+              "NumericFormat": {
+                "DecimalPlaces": 2,
+                "ThousandsSeparator": true,
+                "SuppressIfZero": false,
+                "UseLeadingZero": true,
+                "DisplayReverseSign": false,
+                "OneCurrencySymbolPerPage": false,
+                "CurrencySymbolKind": 0,
+                "CurrencyPositionKind": 0,
+                "NegativeKind": 1,
+                "RoundingKind": 9,
+                "ThousandSymbol": ",",
+                "DecimalSymbol": ".",
+                "CurrencySymbolText": "",
+                "ZeroValueString": "\u003CDefault Format\u003E",
+                "Conditions": null
+              },
+              "CurrencyNumericFormat": {
+                "DecimalPlaces": 2,
+                "ThousandsSeparator": true,
+                "SuppressIfZero": false,
+                "UseLeadingZero": true,
+                "DisplayReverseSign": false,
+                "OneCurrencySymbolPerPage": false,
+                "CurrencySymbolKind": 2,
+                "CurrencyPositionKind": 1,
+                "NegativeKind": 3,
+                "RoundingKind": 9,
+                "ThousandSymbol": ",",
+                "DecimalSymbol": ".",
+                "CurrencySymbolText": "$",
+                "ZeroValueString": "\u003CDefault Format\u003E",
+                "Conditions": null
+              },
+              "EndSectionIndex": null,
+              "FontFamilyKind": "Roman",
+              "Suppress": false,
+              "Picture": null,
+              "Paragraphs": null,
+              "Chart": null,
+              "BooleanFormat": {
+                "OutputTypeKind": 0
+              },
+              "DateFormat": {
+                "DateOrderKind": 2,
+                "YearKind": 1,
+                "MonthKind": 0,
+                "DayKind": 0,
+                "DayOfWeekKind": 2,
+                "SystemDefaultKind": 1,
+                "EraKind": 2,
+                "CalendarKind": 1,
+                "ZeroSeparator": "",
+                "FirstSeparator": "/",
+                "SecondSeparator": "/",
+                "ThirdSeparator": "",
+                "DayOfWeekSeparator": "",
+                "DayOfWeekPosition": 0,
+                "DayOfWeekEnclosure": 0
+              },
+              "TimeFormat": {
+                "ClockBaseKind": 0,
+                "AmPmPlacementKind": 1,
+                "HourKind": 1,
+                "MinuteKind": 0,
+                "SecondKind": 0,
+                "AmDesignator": "AM",
+                "PmDesignator": "PM",
+                "HourMinuteSeparator": ":",
+                "MinuteSecondSeparator": ":"
+              },
+              "DateTimeFormat": {
+                "OrderKind": 0,
+                "Separator": "  "
+              },
+              "StringFormat": {
+                "WordWrap": true,
+                "FirstLineIndent": 0,
+                "LeftIndent": 0,
+                "RightIndent": 0,
+                "MaxLines": 0,
+                "TextInterpretation": "Standard",
+                "LineSpacingKind": 0,
+                "LineSpacingPitch": 65536,
+                "ReadingOrder": 0
+              },
+              "SummaryIndex": null,
+              "CrossTab": null,
+              "EndSectionBottom": null,
+              "ExtendToBottomOfSection": null,
+              "FontUnderline": false
+            },
+            {
+              "Name": "Amount",
+              "Kind": "Field",
+              "Bounds": {
+                "Left": 6400,
+                "Top": 0,
+                "Width": 2000,
+                "Height": 300
+              },
+              "Border": {
+                "BorderColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0,
+                  "A": 255
+                },
+                "BackgroundColor": null,
+                "Top": "NoLine",
+                "Bottom": "NoLine",
+                "Left": "NoLine",
+                "Right": "NoLine",
+                "HasDropShadow": false,
+                "TightHorizontal": false,
+                "LineWidth": 20,
+                "CornerEllipseWidth": 0,
+                "CornerEllipseHeight": 0
+              },
+              "FontName": "Arial",
+              "FontSizePt": 10,
+              "FontBold": false,
+              "FontColor": {
+                "R": 0,
+                "G": 0,
+                "B": 0,
+                "A": 255
+              },
+              "CanGrow": false,
+              "Alignment": "RightAlign",
+              "Conditions": [],
+              "Text": null,
+              "DataSource": "{ORDERS.AMOUNT}",
+              "ValueType": "Unknown",
+              "SubreportIndex": null,
+              "SubreportOnDemand": null,
+              "TextInterpretation": "Standard",
+              "WordWrap": true,
+              "UseSystemDefaults": true,
+              "NumericFormat": {
+                "DecimalPlaces": 2,
+                "ThousandsSeparator": true,
+                "SuppressIfZero": false,
+                "UseLeadingZero": true,
+                "DisplayReverseSign": false,
+                "OneCurrencySymbolPerPage": false,
+                "CurrencySymbolKind": 0,
+                "CurrencyPositionKind": 0,
+                "NegativeKind": 1,
+                "RoundingKind": 9,
+                "ThousandSymbol": ",",
+                "DecimalSymbol": ".",
+                "CurrencySymbolText": "",
+                "ZeroValueString": "\u003CDefault Format\u003E",
+                "Conditions": null
+              },
+              "CurrencyNumericFormat": {
+                "DecimalPlaces": 2,
+                "ThousandsSeparator": true,
+                "SuppressIfZero": false,
+                "UseLeadingZero": true,
+                "DisplayReverseSign": false,
+                "OneCurrencySymbolPerPage": false,
+                "CurrencySymbolKind": 0,
+                "CurrencyPositionKind": 0,
+                "NegativeKind": 1,
+                "RoundingKind": 9,
+                "ThousandSymbol": ",",
+                "DecimalSymbol": ".",
+                "CurrencySymbolText": "$",
+                "ZeroValueString": "\u003CDefault Format\u003E",
+                "Conditions": null
+              },
+              "EndSectionIndex": null,
+              "FontFamilyKind": "Roman",
+              "Suppress": false,
+              "Picture": null,
+              "Paragraphs": null,
+              "Chart": null,
+              "BooleanFormat": {
+                "OutputTypeKind": 0
+              },
+              "DateFormat": {
+                "DateOrderKind": 0,
+                "YearKind": 0,
+                "MonthKind": 1,
+                "DayKind": 1,
+                "DayOfWeekKind": 2,
+                "SystemDefaultKind": 1,
+                "EraKind": 2,
+                "CalendarKind": 1,
+                "ZeroSeparator": "",
+                "FirstSeparator": "-",
+                "SecondSeparator": "-",
+                "ThirdSeparator": "",
+                "DayOfWeekSeparator": "",
+                "DayOfWeekPosition": 0,
+                "DayOfWeekEnclosure": 0
+              },
+              "TimeFormat": {
+                "ClockBaseKind": 0,
+                "AmPmPlacementKind": 1,
+                "HourKind": 0,
+                "MinuteKind": 0,
+                "SecondKind": 0,
+                "AmDesignator": " AM",
+                "PmDesignator": " PM",
+                "HourMinuteSeparator": ":",
+                "MinuteSecondSeparator": ":"
+              },
+              "DateTimeFormat": {
+                "OrderKind": 0,
+                "Separator": "  "
+              },
+              "StringFormat": {
+                "WordWrap": true,
+                "FirstLineIndent": 0,
+                "LeftIndent": 0,
+                "RightIndent": 0,
+                "MaxLines": 0,
+                "TextInterpretation": "Standard",
+                "LineSpacingKind": 0,
+                "LineSpacingPitch": 65536,
+                "ReadingOrder": 0
+              },
+              "SummaryIndex": null,
+              "CrossTab": null,
+              "EndSectionBottom": null,
+              "ExtendToBottomOfSection": null,
+              "FontUnderline": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Kind": "ReportFooter",
+      "Format": {
+        "Suppress": false,
+        "NewPageBefore": false,
+        "NewPageAfter": true,
+        "KeepTogether": false,
+        "PrintAtBottom": false,
+        "ResetPageNumberAfter": false,
+        "SuppressIfBlank": false,
+        "UnderlaySection": false,
+        "BackgroundColor": null,
+        "HideForDrillDown": false
+      },
+      "Conditions": [],
+      "Sections": [
+        {
+          "Format": {
+            "Suppress": false,
+            "NewPageBefore": false,
+            "NewPageAfter": false,
+            "KeepTogether": true,
+            "PrintAtBottom": false,
+            "ResetPageNumberAfter": false,
+            "SuppressIfBlank": false,
+            "UnderlaySection": false,
+            "BackgroundColor": null,
+            "HideForDrillDown": false
+          },
+          "Conditions": [],
+          "Height": 600,
+          "Objects": [
+            {
+              "Name": "SumofAMOUNT1",
+              "Kind": "Field",
+              "Bounds": {
+                "Left": 6400,
+                "Top": 0,
+                "Width": 2000,
+                "Height": 300
+              },
+              "Border": {
+                "BorderColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0,
+                  "A": 255
+                },
+                "BackgroundColor": null,
+                "Top": "NoLine",
+                "Bottom": "NoLine",
+                "Left": "NoLine",
+                "Right": "NoLine",
+                "HasDropShadow": false,
+                "TightHorizontal": false,
+                "LineWidth": 20,
+                "CornerEllipseWidth": 0,
+                "CornerEllipseHeight": 0
+              },
+              "FontName": "Arial",
+              "FontSizePt": 10,
+              "FontBold": true,
+              "FontColor": {
+                "R": 0,
+                "G": 0,
+                "B": 0,
+                "A": 255
+              },
+              "CanGrow": false,
+              "Alignment": "RightAlign",
+              "Conditions": [],
+              "Text": null,
+              "DataSource": "Sum of ORDERS.AMOUNT",
+              "ValueType": "Unknown",
+              "SubreportIndex": null,
+              "SubreportOnDemand": null,
+              "TextInterpretation": "Standard",
+              "WordWrap": true,
+              "UseSystemDefaults": true,
+              "NumericFormat": {
+                "DecimalPlaces": 2,
+                "ThousandsSeparator": true,
+                "SuppressIfZero": false,
+                "UseLeadingZero": true,
+                "DisplayReverseSign": false,
+                "OneCurrencySymbolPerPage": false,
+                "CurrencySymbolKind": 0,
+                "CurrencyPositionKind": 0,
+                "NegativeKind": 1,
+                "RoundingKind": 9,
+                "ThousandSymbol": ",",
+                "DecimalSymbol": ".",
+                "CurrencySymbolText": "",
+                "ZeroValueString": "\u003CDefault Format\u003E",
+                "Conditions": null
+              },
+              "CurrencyNumericFormat": {
+                "DecimalPlaces": 2,
+                "ThousandsSeparator": true,
+                "SuppressIfZero": false,
+                "UseLeadingZero": true,
+                "DisplayReverseSign": false,
+                "OneCurrencySymbolPerPage": false,
+                "CurrencySymbolKind": 0,
+                "CurrencyPositionKind": 0,
+                "NegativeKind": 1,
+                "RoundingKind": 9,
+                "ThousandSymbol": ",",
+                "DecimalSymbol": ".",
+                "CurrencySymbolText": "$",
+                "ZeroValueString": "\u003CDefault Format\u003E",
+                "Conditions": null
+              },
+              "EndSectionIndex": null,
+              "FontFamilyKind": "Roman",
+              "Suppress": false,
+              "Picture": null,
+              "Paragraphs": null,
+              "Chart": null,
+              "BooleanFormat": {
+                "OutputTypeKind": 0
+              },
+              "DateFormat": {
+                "DateOrderKind": 0,
+                "YearKind": 0,
+                "MonthKind": 1,
+                "DayKind": 1,
+                "DayOfWeekKind": 2,
+                "SystemDefaultKind": 1,
+                "EraKind": 2,
+                "CalendarKind": 1,
+                "ZeroSeparator": "",
+                "FirstSeparator": "-",
+                "SecondSeparator": "-",
+                "ThirdSeparator": "",
+                "DayOfWeekSeparator": "",
+                "DayOfWeekPosition": 0,
+                "DayOfWeekEnclosure": 0
+              },
+              "TimeFormat": {
+                "ClockBaseKind": 0,
+                "AmPmPlacementKind": 1,
+                "HourKind": 0,
+                "MinuteKind": 0,
+                "SecondKind": 0,
+                "AmDesignator": " AM",
+                "PmDesignator": " PM",
+                "HourMinuteSeparator": ":",
+                "MinuteSecondSeparator": ":"
+              },
+              "DateTimeFormat": {
+                "OrderKind": 0,
+                "Separator": "  "
+              },
+              "StringFormat": {
+                "WordWrap": true,
+                "FirstLineIndent": 0,
+                "LeftIndent": 0,
+                "RightIndent": 0,
+                "MaxLines": 0,
+                "TextInterpretation": "Standard",
+                "LineSpacingKind": 0,
+                "LineSpacingPitch": 65536,
+                "ReadingOrder": 0
+              },
+              "SummaryIndex": 0,
+              "CrossTab": null,
+              "EndSectionBottom": null,
+              "ExtendToBottomOfSection": null,
+              "FontUnderline": false
+            },
+            {
+              "Name": "TotalLabel",
+              "Kind": "Text",
+              "Bounds": {
+                "Left": 2600,
+                "Top": 0,
+                "Width": 3600,
+                "Height": 270
+              },
+              "Border": {
+                "BorderColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0,
+                  "A": 255
+                },
+                "BackgroundColor": null,
+                "Top": "NoLine",
+                "Bottom": "NoLine",
+                "Left": "NoLine",
+                "Right": "NoLine",
+                "HasDropShadow": false,
+                "TightHorizontal": false,
+                "LineWidth": 20,
+                "CornerEllipseWidth": 0,
+                "CornerEllipseHeight": 0
+              },
+              "FontName": "Arial",
+              "FontSizePt": 9,
+              "FontBold": true,
+              "FontColor": {
+                "R": 0,
+                "G": 0,
+                "B": 0,
+                "A": 255
+              },
+              "CanGrow": false,
+              "Alignment": "LeftAlign",
+              "Conditions": [],
+              "Text": "TOTAL",
+              "DataSource": null,
+              "ValueType": null,
+              "SubreportIndex": null,
+              "SubreportOnDemand": null,
+              "TextInterpretation": null,
+              "WordWrap": null,
+              "UseSystemDefaults": null,
+              "NumericFormat": null,
+              "CurrencyNumericFormat": null,
+              "EndSectionIndex": null,
+              "FontFamilyKind": "Roman",
+              "Suppress": false,
+              "Picture": null,
+              "Paragraphs": [
+                {
+                  "Runs": [
+                    {
+                      "Text": "TOTAL",
+                      "FontName": "Arial",
+                      "FontSizePt": 9,
+                      "FontBold": true,
+                      "FontItalic": false,
+                      "FontUnderline": false,
+                      "FontFamilyKind": "Roman"
+                    }
+                  ],
+                  "Alignment": "LeftAlign",
+                  "LeftIndent": 0,
+                  "RightIndent": 0,
+                  "FirstLineIndent": 0
+                }
+              ],
+              "Chart": null,
+              "BooleanFormat": null,
+              "DateFormat": null,
+              "TimeFormat": null,
+              "DateTimeFormat": null,
+              "StringFormat": null,
+              "SummaryIndex": null,
+              "CrossTab": null,
+              "EndSectionBottom": null,
+              "ExtendToBottomOfSection": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Kind": "PageFooter",
+      "Format": {
+        "Suppress": false,
+        "NewPageBefore": false,
+        "NewPageAfter": true,
+        "KeepTogether": true,
+        "PrintAtBottom": true,
+        "ResetPageNumberAfter": false,
+        "SuppressIfBlank": false,
+        "UnderlaySection": false,
+        "BackgroundColor": null,
+        "HideForDrillDown": false
+      },
+      "Conditions": [],
+      "Sections": [
+        {
+          "Format": {
+            "Suppress": false,
+            "NewPageBefore": false,
+            "NewPageAfter": false,
+            "KeepTogether": true,
+            "PrintAtBottom": false,
+            "ResetPageNumberAfter": false,
+            "SuppressIfBlank": false,
+            "UnderlaySection": false,
+            "BackgroundColor": null,
+            "HideForDrillDown": false
+          },
+          "Conditions": [],
+          "Height": 600,
+          "Objects": [
+            {
+              "Name": "Generated",
+              "Kind": "Text",
+              "Bounds": {
+                "Left": 0,
+                "Top": 0,
+                "Width": 9000,
+                "Height": 240
+              },
+              "Border": {
+                "BorderColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0,
+                  "A": 255
+                },
+                "BackgroundColor": null,
+                "Top": "NoLine",
+                "Bottom": "NoLine",
+                "Left": "NoLine",
+                "Right": "NoLine",
+                "HasDropShadow": false,
+                "TightHorizontal": false,
+                "LineWidth": 20,
+                "CornerEllipseWidth": 0,
+                "CornerEllipseHeight": 0
+              },
+              "FontName": "Arial",
+              "FontSizePt": 8,
+              "FontBold": false,
+              "FontColor": {
+                "R": 0,
+                "G": 0,
+                "B": 0,
+                "A": 255
+              },
+              "CanGrow": false,
+              "Alignment": "LeftAlign",
+              "Conditions": [],
+              "Text": "Authored with the SAP Crystal Reports runtime from invented data.",
+              "DataSource": null,
+              "ValueType": null,
+              "SubreportIndex": null,
+              "SubreportOnDemand": null,
+              "TextInterpretation": null,
+              "WordWrap": null,
+              "UseSystemDefaults": null,
+              "NumericFormat": null,
+              "CurrencyNumericFormat": null,
+              "EndSectionIndex": null,
+              "FontFamilyKind": "Roman",
+              "Suppress": false,
+              "Picture": null,
+              "Paragraphs": [
+                {
+                  "Runs": [
+                    {
+                      "Text": "Authored with the SAP Crystal Reports runtime from invented data.",
+                      "FontName": "Arial",
+                      "FontSizePt": 8,
+                      "FontBold": false,
+                      "FontItalic": false,
+                      "FontUnderline": false,
+                      "FontFamilyKind": "Roman"
+                    }
+                  ],
+                  "Alignment": "LeftAlign",
+                  "LeftIndent": 0,
+                  "RightIndent": 0,
+                  "FirstLineIndent": 0
+                }
+              ],
+              "Chart": null,
+              "BooleanFormat": null,
+              "DateFormat": null,
+              "TimeFormat": null,
+              "DateTimeFormat": null,
+              "StringFormat": null,
+              "SummaryIndex": null,
+              "CrossTab": null,
+              "EndSectionBottom": null,
+              "ExtendToBottomOfSection": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "FieldDefinitions": [
+    {
+      "Name": "ID",
+      "Kind": "Database",
+      "ValueType": "String"
+    },
+    {
+      "Name": "CUSTOMER",
+      "Kind": "Database",
+      "ValueType": "String"
+    },
+    {
+      "Name": "AMOUNT",
+      "Kind": "Database",
+      "ValueType": "Number"
+    }
+  ],
+  "DatabaseTables": [
+    {
+      "Name": "ORDERS",
+      "Alias": "ORDERS",
+      "Fields": [
+        {
+          "Name": "ID",
+          "Type": "String"
+        },
+        {
+          "Name": "CUSTOMER",
+          "Type": "String"
+        },
+        {
+          "Name": "AMOUNT",
+          "Type": "Number"
+        }
+      ],
+      "QualifiedName": "ORDERS",
+      "Connection": {
+        "DriverDll": "crdb_adoplus.dll",
+        "DatabaseType": "ADO.NET (XML)",
+        "Server": "OrderSummary",
+        "DatabaseName": null,
+        "UserName": null
+      },
+      "IsSqlCommand": false
+    }
+  ],
+  "SavedData": {
+    "Columns": [
+      {
+        "Name": "ORDERS.ID",
+        "ValueType": "String"
+      },
+      {
+        "Name": "ORDERS.CUSTOMER",
+        "ValueType": "String"
+      },
+      {
+        "Name": "ORDERS.AMOUNT",
+        "ValueType": "Number"
+      }
+    ],
+    "Rows": [
+      [
+        "ORD-1001",
+        "Example Orchard",
+        "125"
+      ],
+      [
+        "ORD-1002",
+        "Sample Workshop",
+        "79.5"
+      ],
+      [
+        "ORD-1003",
+        "Demo Bakery",
+        "240"
+      ]
+    ]
+  },
+  "PrintOptions": {
+    "ContentWidth": 11520,
+    "ContentHeight": 15120,
+    "PaperOrientation": "Portrait",
+    "PaperSize": "DefaultPaperSize",
+    "PaperSource": "FormSource",
+    "PrinterDuplex": "Default",
+    "PrinterName": "",
+    "SavedPrinterName": "",
+    "DriverName": null,
+    "PortName": null,
+    "Margins": {
+      "Left": 360,
+      "Right": 360,
+      "Top": 360,
+      "Bottom": 360
+    },
+    "MultiColumn": null
+  },
+  "Subreports": [],
+  "AuthoringVersion": {
+    "Major": 14,
+    "Minor": 0,
+    "Letter": 0
+  },
+  "ReportOptions": {
+    "ConvertNullFieldToDefault": false,
+    "ConvertOtherNullsToDefault": false,
+    "EnableVerifyOnEveryPrint": false,
+    "InitialDataContext": null,
+    "InitialReportPartName": null,
+    "SaveDataWithReport": true,
+    "SavePreviewPicture": false,
+    "SaveSummariesWithReport": true,
+    "UseDummyData": false,
+    "DateTimeConversion": "KeepDateTimeType"
+  },
+  "Embeds": [],
+  "SummaryInfo": {
+    "Title": "Order summary",
+    "Subject": "Synthetic sample: three invented orders",
+    "Author": "Narity Reporter",
+    "Keywords": "",
+    "Comments": "Invented data. No customer records.",
+    "LastSavedBy": "Administrator",
+    "RevisionNumber": "3",
+    "Created": 129950857731580000,
+    "LastSaved": 134374069859970000,
+    "LastPrinted": null,
+    "SaveWithPreview": false
+  },
+  "HasSavedData": true,
+  "Version": 1,
+  "SaveMetadata": [
+    {
+      "Key": "Saved Date",
+      "Value": "2012.10.18 22:22:06 Eastern Standard Time"
+    },
+    {
+      "Key": "Build Version",
+      "Value": "12.0.0.683"
+    },
+    {
+      "Key": "Print Engine",
+      "Value": "CRW"
+    },
+    {
+      "Key": "OS",
+      "Value": "Windows Server 2003 family"
+    },
+    {
+      "Key": "Architecture",
+      "Value": "x86"
+    },
+    {
+      "Key": "Saved Date",
+      "Value": "2026.10.25 13:03:06 \u002B0000"
+    },
+    {
+      "Key": "Build Version",
+      "Value": "13.0.40.5789"
+    },
+    {
+      "Key": "Print Engine",
+      "Value": "CRPE"
+    },
+    {
+      "Key": "OS",
+      "Value": "Windows Vista"
+    },
+    {
+      "Key": "Architecture",
+      "Value": "AMD64"
+    }
+  ],
+  "Reimport": {
+    "SourcePath": "",
+    "ImportedAt": {
+      "JulianDay": 2456218,
+      "TimeFraction": 79373
+    },
+    "ReimportWhenOpening": 1,
+    "SourceSavedAt": {
+      "JulianDay": 0,
+      "TimeFraction": 0
+    }
+  },
+  "DesignerState": {
+    "Guidelines": [
+      {
+        "Position": 11225,
+        "Flags": 0
+      },
+      {
+        "Position": 240,
+        "Flags": 0
+      },
+      {
+        "Position": 6378,
+        "Flags": 0
+      },
+      {
+        "Position": 3360,
+        "Flags": 0
+      }
+    ],
+    "Connections": []
+  },
+  "DatabaseLinks": [],
+  "Summaries": [
+    {
+      "Operation": 0,
+      "Operand": "ORDERS.AMOUNT",
+      "IsPercentage": false,
+      "PercentageBaseGroup": 0,
+      "ResultType": "Number",
+      "SummarizeAcrossHierarchy": false
+    }
+  ],
+  "SummarySorts": [],
+  "SavedParameterValues": [],
+  "GroupSelection": "",
+  "RunningTotals": [],
+  "RecordSorts": [],
+  "SqlExpressions": []
+}
