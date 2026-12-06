@@ -25,8 +25,9 @@ dotnet run --project FirstPdf.csproj --no-restore
 Open `out.pdf`. Expect one page titled **Order summary**, containing ORD-1001, ORD-1002, and ORD-1003.
 The total is 444.50.
 Compare the layout and values with [expected.pdf](expected.pdf).
-Both files come from Reporter's synthetic order summary.
-The SAP Crystal Reports runtime authored [order-summary.rpt](order-summary.rpt) and generated the reference PDF from its saved data.
+Reporter rendered it from `order-summary.rpt` without a licence, so it carries the `UNLICENSED COPY` watermark.
+The SAP Crystal Reports runtime authored [order-summary.rpt](order-summary.rpt).
+To compare with Crystal's own output, open [the Crystal reference PDF](https://reporter.narity.com/assets/order-summary.crystal.pdf).
 The sample contains invented data and no customer records.
 
 ### Activate the SDK
@@ -73,7 +74,7 @@ ReportModel model = ReportModelBuilder.FromRpt("order-summary.rpt");
 File.WriteAllText("order-summary.json", ReportModel.ToJson(model));
 ```
 
-See [order-summary.json](order-summary.json), generated with Reporter 0.34.0.
+See [order-summary.json](order-summary.json), generated with Reporter 0.35.0.
 It contains the report's layout, field definitions, summaries, and saved rows.
 The examples still load the original RPT file.
 
