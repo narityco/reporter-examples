@@ -285,7 +285,7 @@ The check restores and builds all projects.
 It runs the saved-data, provided-data, DataTable, Excel, and in-memory SQLite examples in temporary directories.
 It checks the PDF text when `pdftotext` is installed and checks input errors without contacting a server.
 When `unzip` is installed, it checks the order IDs in `data.xlsx`.
-When `curl` is installed, it starts the web example on `127.0.0.1`, and downloads the PDF. The check stops the server when it exits.
+When `curl` is installed, it starts the web example on `127.0.0.1` and downloads the PDF. The check stops the server when it exits.
 The check uses port 5199. Set `REPORTER_WEB_PORT` to use a different port.
 With the `sqlite3` command, it also checks that a failed seed leaves an existing test table unchanged.
 It renders changed fictional values from a disposable database file and checks that the file's rows stay unchanged.
