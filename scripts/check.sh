@@ -2,17 +2,31 @@
 set -euo pipefail
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 work=$(mktemp -d)
-trap 'rm -rf -- "$work"' EXIT
-mkdir "$work/saved" "$work/provided" "$work/datatable" "$work/sqlite" "$work/fail"
+web_pid=
+cleanup() {
+  # Stop the web example and its app process so no server outlives the check.
+  if [[ -n $web_pid ]]; then
+    pkill -TERM -P "$web_pid" 2>/dev/null || true
+    kill "$web_pid" 2>/dev/null || true
+    wait "$web_pid" 2>/dev/null || true
+  fi
+  rm -rf -- "$work"
+}
+trap cleanup EXIT
+mkdir "$work/saved" "$work/provided" "$work/datatable" "$work/excel" "$work/web" "$work/sqlite" "$work/fail"
 
 # All projects restore the pinned public SDK and adapter packages.
 dotnet restore "$root/FirstPdf.csproj"
 dotnet restore "$root/provided/ProvidedPdf.csproj"
 dotnet restore "$root/datatable/DataTablePdf.csproj"
+dotnet restore "$root/excel/ExcelExport.csproj"
+dotnet restore "$root/web/WebPdf.csproj"
 dotnet restore "$root/database/DatabasePdf.csproj"
 dotnet build "$root/database/DatabasePdf.csproj" --no-restore -warnaserror
 dotnet build "$root/provided/ProvidedPdf.csproj" --no-restore -warnaserror
 dotnet build "$root/datatable/DataTablePdf.csproj" --no-restore -warnaserror
+dotnet build "$root/excel/ExcelExport.csproj" --no-restore -warnaserror
+dotnet build "$root/web/WebPdf.csproj" --no-restore -warnaserror
 dotnet build "$root/FirstPdf.csproj" --no-restore -warnaserror
 (
   cd "$work/saved"
@@ -30,8 +44,54 @@ dotnet build "$root/FirstPdf.csproj" --no-restore -warnaserror
   cd "$work/datatable"
   dotnet run --project "$root/datatable/DataTablePdf.csproj" --no-build --no-restore
 )
+(
+  cd "$work/excel"
+  dotnet run --project "$root/excel/ExcelExport.csproj" --no-build --no-restore
+)
 
-for pdf in "$work/saved/out.pdf" "$work/sqlite/out.pdf"; do
+for xlsx in "$work/excel/out.xlsx" "$work/excel/data.xlsx"; do
+  test -s "$xlsx"
+  test "$(head -c 2 "$xlsx")" = 'PK'
+done
+if command -v unzip >/dev/null 2>&1; then
+  # The data workbook stores each order ID as an inline string in its worksheet XML.
+  cells=$(unzip -p "$work/excel/data.xlsx" 'xl/worksheets/*.xml')
+  for id in ORD-1001 ORD-1002 ORD-1003; do
+    printf '%s\n' "$cells" | grep -Fq "$id"
+  done
+else
+  echo "unzip not installed; checked Excel files, not cells."
+fi
+
+saved_pdfs=("$work/saved/out.pdf" "$work/sqlite/out.pdf")
+if command -v curl >/dev/null 2>&1; then
+  url="http://127.0.0.1:${REPORTER_WEB_PORT:-5199}"
+  dotnet run --project "$root/web/WebPdf.csproj" --no-build --no-restore -- --urls "$url" \
+    </dev/null >"$work/web/server.log" 2>&1 &
+  web_pid=$!
+  # Poll for about 30 seconds. Stop early if the server exits, for example on a busy port.
+  # Fetch only after this server logs its bind, because another server on the port could answer.
+  for _ in $(seq 60); do
+    if ! kill -0 "$web_pid" 2>/dev/null; then
+      break
+    fi
+    if grep -Fq "Now listening on: $url" "$work/web/server.log" &&
+      curl -fs -o "$work/web/out.pdf" "$url/order-summary.pdf"; then
+      break
+    fi
+    sleep 0.5
+  done
+  if ! kill -0 "$web_pid" 2>/dev/null || [[ ! -s "$work/web/out.pdf" ]]; then
+    echo "The web example did not serve the PDF." >&2
+    cat "$work/web/server.log" >&2
+    exit 1
+  fi
+  saved_pdfs+=("$work/web/out.pdf")
+else
+  echo "curl not installed; skipped the web example run."
+fi
+
+for pdf in "${saved_pdfs[@]}"; do
   test -s "$pdf"
   test "$(head -c 5 "$pdf")" = '%PDF-'
   if command -v pdftotext >/dev/null 2>&1; then
@@ -145,4 +205,4 @@ else
   echo "sqlite3 not installed; skipped the existing-table and live-file checks."
 fi
 
-echo "Saved-data, provided-data, DataTable, and SQLite examples passed. No external database server contacted."
+echo "Saved-data, provided-data, DataTable, Excel, web, and SQLite examples passed. No external database server contacted."

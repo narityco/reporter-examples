@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <RestorePackagesPath>$(MSBuildThisFileDirectory)packages-cache/public</RestorePackagesPath>
     <RestoreConfigFile>$(MSBuildThisFileDirectory)nuget.config</RestoreConfigFile>
-    <DefaultItemExcludes>$(DefaultItemExcludes);database/**;provided/**;datatable/**;providers/**;packages-cache/**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);database/**;provided/**;datatable/**;excel/**;web/**;providers/**;packages-cache/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Narity.Reporter" Version="[0.35.0]" />
