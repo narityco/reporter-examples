@@ -64,6 +64,7 @@ else
 fi
 
 saved_pdfs=("$work/saved/out.pdf" "$work/sqlite/out.pdf")
+web_example=""
 if command -v curl >/dev/null 2>&1; then
   url="http://127.0.0.1:${REPORTER_WEB_PORT:-5199}"
   dotnet run --project "$root/web/WebPdf.csproj" --no-build --no-restore -- --urls "$url" \
@@ -87,6 +88,7 @@ if command -v curl >/dev/null 2>&1; then
     exit 1
   fi
   saved_pdfs+=("$work/web/out.pdf")
+  web_example=" web,"
 else
   echo "curl not installed; skipped the web example run."
 fi
@@ -205,4 +207,4 @@ else
   echo "sqlite3 not installed; skipped the existing-table and live-file checks."
 fi
 
-echo "Saved-data, provided-data, DataTable, Excel, web, and SQLite examples passed. No external database server contacted."
+echo "Saved-data, provided-data, DataTable, Excel,$web_example and SQLite examples passed. No external database server contacted."
