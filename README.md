@@ -78,6 +78,27 @@ See [order-summary.json](order-summary.json), generated with Reporter 0.35.0.
 It contains the report's layout, field definitions, summaries, and saved rows.
 The examples still load the original RPT file.
 
+## Export the sample to Excel
+
+Run the Excel example from the example folder:
+
+```sh
+dotnet run --project excel/ExcelExport.csproj
+```
+
+The example renders the saved data and writes two workbooks in the current directory:
+
+- `out.xlsx` keeps the report layout, with one worksheet for each page.
+  Expect one worksheet, **Page 1**, with the three orders and the 444.50 total.
+- `data.xlsx` contains the report's rows on one **Data** worksheet.
+  Each field has a column, and the amounts are numbers.
+
+The console prints the number of page worksheets and data rows.
+It also prints any export warnings, such as `OverlappingCells` or `NumericPrecision`.
+The sample produces no warnings.
+Excel does not need to be installed. Open the files in Excel or another spreadsheet application.
+Without a licence, every worksheet carries an `UNLICENSED COPY` mark.
+
 ## Render the sample with application-provided data
 
 Run the provided-data example from the example folder:
@@ -208,6 +229,21 @@ The database example resolves supplied parameters and does not reuse saved param
 It demonstrates ordinary table-backed reports; it does not configure a stored procedure callback.
 See [database providers and supplied rows](https://reporter.narity.com/examples.html#database-providers) for other integrations.
 
+## Serve PDFs from ASP.NET Core
+
+Run the web example from the example folder:
+
+```sh
+dotnet run --project web/WebPdf.csproj
+```
+
+Open `http://localhost:5000/order-summary.pdf` in a browser.
+If the console shows a different address, use that address instead.
+The browser downloads `order-summary.pdf`, which contains the same orders and total as `out.pdf`.
+The application parses the report once at startup and renders a new PDF for each request.
+Press Ctrl+C to stop the server.
+To serve live data and validate request parameters, see [Serve a PDF from a web endpoint](https://reporter.narity.com/examples.html#web-endpoint).
+
 ## Run on Linux with Docker
 
 Use a Linux container engine to run the saved-data example:
@@ -246,8 +282,11 @@ bash scripts/check.sh
 ```
 
 The check restores and builds all projects.
-It runs the saved-data, provided-data, DataTable, and in-memory SQLite examples in temporary directories.
+It runs the saved-data, provided-data, DataTable, Excel, and in-memory SQLite examples in temporary directories.
 It checks the PDF text when `pdftotext` is installed and checks input errors without contacting a server.
+When `unzip` is installed, it checks the order IDs in `data.xlsx`.
+When `curl` is installed, it starts the web example on `127.0.0.1`, downloads the PDF, and stops the server.
+The check uses port 5199. Set `REPORTER_WEB_PORT` to use a different port.
 With the `sqlite3` command, it also checks that a failed seed leaves an existing test table unchanged.
 It renders changed fictional values from a disposable database file and checks that the file's rows stay unchanged.
 It never creates or seeds a live database.
@@ -255,7 +294,7 @@ It never creates or seeds a live database.
 ## Maintain the examples
 
 On each Reporter SDK release, update the example projects and README to the new published NuGet version.
-Update `FirstPdf.csproj`, `provided/ProvidedPdf.csproj`, and `datatable/DataTablePdf.csproj`.
+Update `FirstPdf.csproj`, `provided/ProvidedPdf.csproj`, `datatable/DataTablePdf.csproj`, `excel/ExcelExport.csproj`, and `web/WebPdf.csproj`.
 Update all four adapter references in `database/DatabasePdf.csproj` at the same time.
 Verify that all five packages are available on NuGet.org, then run `bash scripts/check.sh` in a fresh checkout before merging the update.
 

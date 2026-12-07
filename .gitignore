@@ -3,6 +3,8 @@ obj/
 packages/
 packages-cache/
 out.pdf
+out.xlsx
+data.xlsx
 *.rpt
 !/order-summary.rpt
 *.lic
