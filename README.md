@@ -8,7 +8,7 @@ No SAP runtime is required.
 ## Get the SDK
 
 Install the .NET 10 SDK.
-The projects restore `Narity.Reporter` version 0.35.0 from NuGet.org.
+The projects restore the exact `Narity.Reporter` version in `FirstPdf.csproj` from NuGet.org.
 They use the project-local `nuget.config` and `packages-cache/public` cache.
 
 The example's MIT licence covers its code and fictional sample. The Reporter SDK has separate commercial terms.
@@ -161,6 +161,8 @@ dotnet build database/DatabasePdf.csproj --no-restore
 
 No manual DLL installation is required.
 For your own project, install only the adapter package for your database.
+With the 0.35.0 SQL Server adapter, also reference `Microsoft.Bcl.Cryptography` 10.0.16.
+This resolves the [driver dependency advisory](https://github.com/advisories/GHSA-jhxf-6qff-p2jg).
 
 ### Run SQLite without a server
 
@@ -293,10 +295,20 @@ It never creates or seeds a live database.
 
 ## Maintain the examples
 
-On each Reporter SDK release, update the example projects and README to the new published NuGet version.
-Update `FirstPdf.csproj`, `provided/ProvidedPdf.csproj`, `datatable/DataTablePdf.csproj`, `excel/ExcelExport.csproj`, and `web/WebPdf.csproj`.
-Update all four adapter references in `database/DatabasePdf.csproj` at the same time.
-Verify that all five packages are available on NuGet.org, then run `bash scripts/check.sh` in a fresh checkout before merging the update.
+Reporter's `sdk-export` command with `--examples` generates these files from the published quickstart:
+
+- `Program.cs`, `FirstPdf.csproj`, `nuget.config`
+- `Dockerfile`, `.dockerignore`
+- `order-summary.rpt`, `expected.pdf`, `LICENSE`
+
+Change their source in Reporter, not in this repository.
+The README, `.gitignore`, and nested examples remain maintained here.
+The exporter also updates the exact Reporter package versions in the five nested project files.
+
+On each Reporter SDK release, verify that all five exact packages are available on NuGet.org.
+Regenerate the shared files and package pins from Reporter.
+Run the exporter with `--check` and run `bash scripts/check.sh` in a fresh checkout.
+Merge generator changes in Reporter before merging the synced examples.
 
 ## Next steps
 

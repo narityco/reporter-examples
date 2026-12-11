@@ -12,6 +12,7 @@
     <PackageReference Include="Narity.Reporter" Version="[0.35.0]" />
   </ItemGroup>
   <ItemGroup>
+    <!-- An IDE runs the program from bin/, so the sample must be there too. -->
     <None Update="order-summary.rpt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

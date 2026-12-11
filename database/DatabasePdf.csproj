@@ -12,6 +12,7 @@
     <PackageReference Include="Narity.Reporter.Db.Oracle" Version="[0.35.0]" />
     <PackageReference Include="Narity.Reporter.Db.Sqlite" Version="[0.35.0]" />
     <PackageReference Include="Narity.Reporter.Db.SqlServer" Version="[0.35.0]" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
   <ItemGroup>
     <None Include="../order-summary.rpt" Link="order-summary.rpt" CopyToOutputDirectory="PreserveNewest" />
