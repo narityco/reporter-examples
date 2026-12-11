@@ -96,7 +96,7 @@ The example renders the saved data and writes two workbooks in the current direc
 The console prints the number of page worksheets and data rows.
 It also prints any export warnings, such as `OverlappingCells` or `NumericPrecision`.
 The sample produces no warnings.
-Excel does not need to be installed. Open the files in Excel or another spreadsheet application.
+You do not need to install Excel. Open the files in Excel or another spreadsheet application.
 Without a licence, every worksheet carries an `UNLICENSED COPY` mark.
 
 ## Render the sample with application-provided data
@@ -287,7 +287,7 @@ The check restores and builds all projects.
 It runs the saved-data, provided-data, DataTable, Excel, and in-memory SQLite examples in temporary directories.
 It checks the PDF text when `pdftotext` is installed and checks input errors without contacting a server.
 When `unzip` is installed, it checks the order IDs in `data.xlsx`.
-When `curl` is installed, it starts the web example on `127.0.0.1`, downloads the PDF, and stops the server.
+When `curl` is installed, it starts the web example on `127.0.0.1` and downloads the PDF. The check stops the server when it exits.
 The check uses port 5199. Set `REPORTER_WEB_PORT` to use a different port.
 With the `sqlite3` command, it also checks that a failed seed leaves an existing test table unchanged.
 It renders changed fictional values from a disposable database file and checks that the file's rows stay unchanged.
