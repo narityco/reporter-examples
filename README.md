@@ -74,7 +74,7 @@ ReportModel model = ReportModelBuilder.FromRpt("order-summary.rpt");
 File.WriteAllText("order-summary.json", ReportModel.ToJson(model));
 ```
 
-See [order-summary.json](order-summary.json), generated with Reporter 0.35.0.
+See [order-summary.json](order-summary.json), verified with Reporter 0.36.0.
 It contains the report's layout, field definitions, summaries, and saved rows.
 The examples still load the original RPT file.
 
@@ -134,8 +134,8 @@ Supply typed .NET values, including decimal amounts.
 `DataTableRowSource` passes the rows to `ReportDataBinder`, which applies record selection.
 This source supports single-table reports without subreports and does not execute SQL expressions.
 For reports with joins, multiple tables, or subreports, implement a custom `IRowSource`.
-In version 0.35.0, group selection can omit valid groups if it uses a field absent from the report's `DatabaseFields` list.
-For these reports, use a custom `IRowSource` that supplies the field.
+Starting with 0.36.0, supply columns used only by group selection, including those referenced through named formulas.
+The binder retains these columns even when the report does not display them.
 
 ## Render the sample with live database data
 
@@ -161,8 +161,7 @@ dotnet build database/DatabasePdf.csproj --no-restore
 
 No manual DLL installation is required.
 For your own project, install only the adapter package for your database.
-With the 0.35.0 SQL Server adapter, also reference `Microsoft.Bcl.Cryptography` 10.0.16.
-This resolves the [driver dependency advisory](https://github.com/advisories/GHSA-jhxf-6qff-p2jg).
+The 0.36.0 SQL Server adapter restores its required Microsoft.Bcl.Cryptography dependency automatically.
 
 ### Run SQLite without a server
 
