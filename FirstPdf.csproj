@@ -9,7 +9,7 @@
     <DefaultItemExcludes>$(DefaultItemExcludes);database/**;provided/**;datatable/**;excel/**;web/**;providers/**;packages-cache/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Narity.Reporter" Version="[0.35.0]" />
+    <PackageReference Include="Narity.Reporter" Version="[0.36.0]" />
   </ItemGroup>
   <ItemGroup>
     <!-- An IDE runs the program from bin/, so the sample must be there too. -->
