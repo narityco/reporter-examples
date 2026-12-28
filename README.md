@@ -15,7 +15,7 @@ The example's MIT licence covers its code and fictional sample. The Reporter SDK
 
 ## Render the sample with saved data
 
-The [sample program](Program.cs) uses the fluent API in Reporter 0.37.0.
+The [sample program](Program.cs) uses the fluent API in Reporter 0.37.1.
 To render a report with saved data from your application, use these calls.
 
 ```csharp
@@ -83,7 +83,7 @@ ReportModel model = ReportModelBuilder.FromRpt("order-summary.rpt");
 File.WriteAllText("order-summary.json", ReportModel.ToJson(model));
 ```
 
-See [order-summary.json](order-summary.json), verified with Reporter 0.37.0.
+See [order-summary.json](order-summary.json), verified with Reporter 0.37.1.
 It contains the report's layout, field definitions, summaries, and saved rows.
 The examples still load the original RPT file.
 
@@ -170,7 +170,7 @@ dotnet build database/DatabasePdf.csproj --no-restore
 
 No manual DLL installation is required.
 For your own project, install only the adapter package for your database.
-The 0.37.0 SQL Server adapter restores its required Microsoft.Bcl.Cryptography dependency automatically.
+The 0.37.1 SQL Server adapter restores its required Microsoft.Bcl.Cryptography dependency automatically.
 
 ### Run SQLite without a server
 
